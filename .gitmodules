@@ -1,0 +1,15 @@
+[submodule "Project/Lib/Lwrb"]
+	path = Project/Lib/Lwrb
+	url = https://github.com/MaJerle/lwrb
+[submodule "Project/Lib/Lwip"]
+	path = Project/Lib/Lwip
+	url = https://github.com/lwip-tcpip/lwip
+[submodule "Project/Lib/SEGGER/Git/SystemView"]
+	path = Project/Lib/SEGGER/Git/SystemView
+	url = https://github.com/SEGGERMicro/SystemView
+[submodule "Project/Lib/SEGGER/Git/RTT"]
+	path = Project/Lib/SEGGER/Git/RTT
+	url = https://github.com/SEGGERMicro/RTT
+[submodule "Project/RTG_City_Dispatch/RTG/Middlewares/FreeRTOS-Kernel"]
+	path = Project/RTG_City_Dispatch/RTG/Middlewares/FreeRTOS-Kernel
+	url = https://github.com/FreeRTOS/FreeRTOS-Kernel
