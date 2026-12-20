@@ -599,7 +599,7 @@ unsigned long getRunTimeCounterValue(void);
 //  <i> or heap_4.c are included in the build.  This value is defaulted to 4096 bytes
 //  <i> but it must be tailored to each application.  Note the heap will appear in
 //  <i> the .bss section.  See https://www.freertos.org/a00111.html.
-#define configTOTAL_HEAP_SIZE 32768
+#define configTOTAL_HEAP_SIZE 65535
 
 /* Set configAPPLICATION_ALLOCATED_HEAP to 1 to have the application allocate
  * the array used as the FreeRTOS heap.  Set to 0 to have the linker allocate
