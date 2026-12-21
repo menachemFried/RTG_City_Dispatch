@@ -42,6 +42,12 @@
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/ports_freertos/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/Target/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwrb/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Queues/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Semaphores/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
@@ -88,6 +94,12 @@
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/ports_freertos/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/Target/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwrb/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Queues/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Semaphores/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
@@ -139,18 +151,20 @@
 						</toolChain>
 					</folderInfo>
 					<sourceEntries>
-						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
-						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
-						<entry excluding="Target|App" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="LWIP"/>
-						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Middlewares"/>
-						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Config"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/Lwip"/>
 						<entry excluding="portable/GCC/TriCore_1782|portable/GCC/STR75x|portable/GCC/RX700v3_DPFPU|portable/GCC/RX600v2|portable/GCC/RX600|portable/GCC/RX200|portable/GCC/RX100|portable/GCC/RL78|portable/GCC/RISC-V|portable/GCC/PPC440_Xilinx|portable/GCC/PPC405_Xilinx|portable/GCC/NiosII|portable/GCC/MSP430F449|portable/GCC/MicroBlazeV9|portable/GCC/MicroBlazeV8|portable/GCC/MicroBlaze|portable/GCC/MCF5235|portable/GCC/IA32_flat|portable/GCC/HCS12|portable/GCC/H8S2329|portable/GCC/CORTUS_APS3|portable/GCC/ColdFire_V2|portable/GCC/AVR32_UC3|portable/GCC/AVR_Mega0|portable/GCC/AVR_AVRDx|portable/GCC/ATMega323|portable/GCC/ARM7_LPC23xx|portable/GCC/ARM7_LPC2000|portable/GCC/ARM7_AT91SAM7S|portable/GCC/ARM7_AT91FR40008|portable/GCC/ARM_STAR_MC3_NTZ|portable/GCC/ARM_STAR_MC3|portable/GCC/ARM_CRx_No_GIC|portable/GCC/ARM_CRx_MPU|portable/GCC/ARM_CR82|portable/GCC/ARM_CR5|portable/GCC/ARM_CM85_NTZ|portable/GCC/ARM_CM85|portable/GCC/ARM_CM55_NTZ|portable/GCC/ARM_CM55|portable/GCC/ARM_CM52_NTZ|portable/GCC/ARM_CM52|portable/GCC/ARM_CM4F|portable/GCC/ARM_CM4_MPU|portable/GCC/ARM_CM35P_NTZ|portable/GCC/ARM_CM35P|portable/GCC/ARM_CM33_NTZ|portable/GCC/ARM_CM33|portable/GCC/ARM_CM3_MPU|portable/GCC/ARM_CM3|portable/GCC/ARM_CM23_NTZ|portable/GCC/ARM_CM23|portable/GCC/ARM_CM0|portable/GCC/ARM_CA9|portable/GCC/ARM_CA53_64_BIT_SRE|portable/GCC/ARM_CA53_64_BIT|portable/GCC/ARM_AARCH64_SRE|portable/GCC/ARM_AARCH64|portable/MemMang/heap_5.c|portable/MemMang/heap_3.c|portable/MemMang/heap_2.c|portable/MemMang/heap_1.c|portable/WizC|portable/ThirdParty|portable/template|portable/Tasking|portable/Softune|portable/SDCC|portable/RVDS|portable/Rowley|portable/Renesas|portable/Paradigm|portable/oWatcom|portable/MSVC-MingW|portable/MPLAB|portable/MikroC|portable/Keil|portable/IAR|portable/Common|portable/CodeWarrior|portable/CCS|portable/CCRH|portable/BCC|portable/ARMv8M|portable/ARMClang|examples" flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/FreeRTOS-Kernel"/>
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/FreeRTOS-Plus-CLI"/>
-						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/Lwip"/>
-						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/Lwrb"/>
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Root"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Config"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/Lwrb"/>
+						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Middlewares"/>
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Tasks"/>
+						<entry excluding="Target|App" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="LWIP"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Modules/UartTx"/>
+						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Tests"/>
+						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Modules/UartRx"/>
 					</sourceEntries>
 				</configuration>
 			</storageModule>
@@ -194,6 +208,12 @@
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/ports_freertos/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/Target/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwrb/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Queues/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Semaphores/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
@@ -239,6 +259,12 @@
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/ports_freertos/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/Target/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwrb/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Queues/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Semaphores/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
@@ -290,18 +316,20 @@
 						</toolChain>
 					</folderInfo>
 					<sourceEntries>
-						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
-						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
-						<entry excluding="Target|App" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="LWIP"/>
-						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Middlewares"/>
-						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Config"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/Lwip"/>
 						<entry excluding="portable/GCC/TriCore_1782|portable/GCC/STR75x|portable/GCC/RX700v3_DPFPU|portable/GCC/RX600v2|portable/GCC/RX600|portable/GCC/RX200|portable/GCC/RX100|portable/GCC/RL78|portable/GCC/RISC-V|portable/GCC/PPC440_Xilinx|portable/GCC/PPC405_Xilinx|portable/GCC/NiosII|portable/GCC/MSP430F449|portable/GCC/MicroBlazeV9|portable/GCC/MicroBlazeV8|portable/GCC/MicroBlaze|portable/GCC/MCF5235|portable/GCC/IA32_flat|portable/GCC/HCS12|portable/GCC/H8S2329|portable/GCC/CORTUS_APS3|portable/GCC/ColdFire_V2|portable/GCC/AVR32_UC3|portable/GCC/AVR_Mega0|portable/GCC/AVR_AVRDx|portable/GCC/ATMega323|portable/GCC/ARM7_LPC23xx|portable/GCC/ARM7_LPC2000|portable/GCC/ARM7_AT91SAM7S|portable/GCC/ARM7_AT91FR40008|portable/GCC/ARM_STAR_MC3_NTZ|portable/GCC/ARM_STAR_MC3|portable/GCC/ARM_CRx_No_GIC|portable/GCC/ARM_CRx_MPU|portable/GCC/ARM_CR82|portable/GCC/ARM_CR5|portable/GCC/ARM_CM85_NTZ|portable/GCC/ARM_CM85|portable/GCC/ARM_CM55_NTZ|portable/GCC/ARM_CM55|portable/GCC/ARM_CM52_NTZ|portable/GCC/ARM_CM52|portable/GCC/ARM_CM4F|portable/GCC/ARM_CM4_MPU|portable/GCC/ARM_CM35P_NTZ|portable/GCC/ARM_CM35P|portable/GCC/ARM_CM33_NTZ|portable/GCC/ARM_CM33|portable/GCC/ARM_CM3_MPU|portable/GCC/ARM_CM3|portable/GCC/ARM_CM23_NTZ|portable/GCC/ARM_CM23|portable/GCC/ARM_CM0|portable/GCC/ARM_CA9|portable/GCC/ARM_CA53_64_BIT_SRE|portable/GCC/ARM_CA53_64_BIT|portable/GCC/ARM_AARCH64_SRE|portable/GCC/ARM_AARCH64|portable/MemMang/heap_5.c|portable/MemMang/heap_3.c|portable/MemMang/heap_2.c|portable/MemMang/heap_1.c|portable/WizC|portable/ThirdParty|portable/template|portable/Tasking|portable/Softune|portable/SDCC|portable/RVDS|portable/Rowley|portable/Renesas|portable/Paradigm|portable/oWatcom|portable/MSVC-MingW|portable/MPLAB|portable/MikroC|portable/Keil|portable/IAR|portable/Common|portable/CodeWarrior|portable/CCS|portable/CCRH|portable/BCC|portable/ARMv8M|portable/ARMClang|examples" flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/FreeRTOS-Kernel"/>
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/FreeRTOS-Plus-CLI"/>
-						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/Lwip"/>
-						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/Lwrb"/>
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Root"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Config"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Middlewares/Lwrb"/>
+						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Middlewares"/>
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Tasks"/>
+						<entry excluding="Target|App" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="LWIP"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Modules/UartTx"/>
+						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Core"/>
 						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Tests"/>
+						<entry flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Drivers"/>
+						<entry flags="VALUE_WORKSPACE_PATH" kind="sourcePath" name="RTG/Modules/UartRx"/>
 					</sourceEntries>
 				</configuration>
 			</storageModule>

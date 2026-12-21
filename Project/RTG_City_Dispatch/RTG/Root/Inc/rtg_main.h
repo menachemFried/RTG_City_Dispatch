@@ -12,6 +12,9 @@
 #include <stdint.h>
 #include "FreeRTOS.h"
 
+/* Set to 1 to boot directly into the UartTx TDD test runner, 0 for normal app */
+#define RTG_RUN_UART_TX_TESTS      (1)
+
 #if (USE_SEGGER_SW == 1)
 	#include "SEGGER_SYSVIEW.h"
 	extern volatile uint8_t sysview_init;

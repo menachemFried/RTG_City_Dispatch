@@ -8,6 +8,9 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "rtg_main.h"
+#if (RTG_RUN_UART_TX_TESTS == 1)
+#include "uart_tx_tests.h"
+#endif
 
 #if (USE_SEGGER_SW == 1)
 volatile uint8_t sysview_init = 0;
@@ -20,10 +23,6 @@ void Task2(void *argument);
 
 void rtg_main(void)
 {
-	// FreeRTOS example-code:
-	// 512 words (2048 bytes) gives plenty of stack for both SEGGER_SYSVIEW_PrintfHost and UART printf
-	const static uint32_t stackSize = 512;
-
 	// Before SystemView is initialized (sysview_init == 0), this prints via printf (UART)
 	RTG_PRINTF("Starting Application\r\n");
 
@@ -33,6 +32,14 @@ void rtg_main(void)
 	sysview_init = 1;
 #endif
 
+#if (RTG_RUN_UART_TX_TESTS == 1)
+	if ( UartTxTests_Setup() ) {
+		vTaskStartScheduler();
+	}
+#else
+	// FreeRTOS example-code:
+	// 512 words (2048 bytes) gives plenty of stack for both SEGGER_SYSVIEW_PrintfHost and UART printf
+	const static uint32_t stackSize = 512;
 	// FreeRTOS example-code:
 	// Create Task1 and Task2, and start the FreeRTOS scheduler
 	// Task1 has higher priority than Task2.
@@ -44,6 +51,7 @@ void rtg_main(void)
 			vTaskStartScheduler();
 		}
 	}
+#endif
 
 	/* Only reached if there was not enough heap for the idle/timer tasks. */
 	RTG_PRINTF("Scheduler failed to start\r\n");
