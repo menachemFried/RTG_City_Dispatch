@@ -78,10 +78,10 @@ static bool Test_9_SendBinaryWithNullBytes(void);
 static void FloodProducerTask(void *argument);
 
 /* Exported functions --------------------------------------------------------*/
-bool UartTxTests_Setup(void)
+bool UartTxTests_Setup(bool uart_tx_init_ok)
 {
-    /* Step 1 under test: call UartTx_Init() before starting scheduler */
-    s_uart_tx_init_result = UartTx_Init();
+    /* Record the result of UartTx_Init() executed in rtg_main() */
+    s_uart_tx_init_result = uart_tx_init_ok;
 
     BaseType_t rc = xTaskCreate(
         UartTx_TestRunnerTask,

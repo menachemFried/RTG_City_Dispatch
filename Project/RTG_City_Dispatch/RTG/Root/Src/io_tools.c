@@ -66,7 +66,7 @@ void vPrintString( const char *pcString )
 	}
 
 #if (USE_SEGGER_SW == 1)
-	if (sysview_init) {
+	if (system_init) {
 		SEGGER_SYSVIEW_PrintfHost("%s", pcString);
 		return;
 	}

@@ -54,7 +54,7 @@ void configureTimerForRunTimeStats(void);
 unsigned long getRunTimeCounterValue(void);
 #endif
 
-#define USE_SEGGER_SW 1
+#define USE_SEGGER_SW 0
 
 /* clang-format off */
 //-------- <<< Use Configuration Wizard in Context Menu >>> --------------------

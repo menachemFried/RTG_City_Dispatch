@@ -19,11 +19,12 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 
 /**
- * @brief  Initializes UartTx under test and creates the TDD test runner task.
- *         Call before vTaskStartScheduler().
+ * @brief  Creates the UartTx TDD test runner task, recording the result of
+ *         UartTx_Init() called during system startup in rtg_main().
+ * @param  uart_tx_init_ok: Return value from UartTx_Init().
  * @retval true if the test runner task was created successfully.
  */
-bool UartTxTests_Setup(void);
+bool UartTxTests_Setup(bool uart_tx_init_ok);
 
 #ifdef __cplusplus
 }
