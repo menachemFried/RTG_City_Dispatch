@@ -14,9 +14,7 @@ extern "C" {
 #endif
 
 /* Includes ------------------------------------------------------------------*/
-#include "FreeRTOS.h"
-#include "task.h"
-#include "uart_tx_def.h"
+#include <stdbool.h>
 
 /* Exported defines ----------------------------------------------------------*/
 
@@ -29,7 +27,17 @@ extern "C" {
 /* Exported variables --------------------------------------------------------*/
 
 /* Exported functions prototypes ---------------------------------------------*/
-bool UartTxTasks_Init(void);
+
+/**
+ * @brief  Spawns the FreeRTOS UART TX gatekeeper task.
+ * @retval true if task creation succeeded, false otherwise.
+ */
+bool UartTx_Task_Init(void);
+
+/**
+ * @brief  Entry point of the UART TX gatekeeper task.
+ * @param  argument: Optional FreeRTOS task parameter (unused).
+ */
 void UartTx_Task(void *argument);
 
 #ifdef __cplusplus

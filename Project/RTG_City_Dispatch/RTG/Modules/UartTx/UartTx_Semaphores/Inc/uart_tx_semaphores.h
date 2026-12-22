@@ -14,9 +14,9 @@ extern "C" {
 #endif
 
 /* Includes ------------------------------------------------------------------*/
+#include <stdbool.h>
 #include "FreeRTOS.h"
 #include "semphr.h"
-#include "uart_tx_def.h"
 
 /* Exported defines ----------------------------------------------------------*/
 
@@ -29,8 +29,18 @@ extern "C" {
 /* Exported variables --------------------------------------------------------*/
 
 /* Exported functions prototypes ---------------------------------------------*/
-bool UartTxSemaphores_Init(void);
-SemaphoreHandle_t UartTxSemaphore_GetHandle(void);
+
+/**
+ * @brief  Allocates the binary semaphore used for DMA TX completion sync.
+ * @retval true if created successfully, false otherwise.
+ */
+bool UartTx_Semaphore_Init(void);
+
+/**
+ * @brief  Returns the handle of the DMA TX completion binary semaphore.
+ * @retval SemaphoreHandle_t instance, or NULL if uninitialized.
+ */
+SemaphoreHandle_t UartTx_Semaphore_GetHandle(void);
 
 #ifdef __cplusplus
 }

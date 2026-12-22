@@ -8,14 +8,20 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "rtg_main.h"
+#include "uart_tx.h"
+
 #if (RTG_RUN_UART_TX_TESTS == 1)
 #include "uart_tx_tests.h"
 #endif
 
 #if (USE_SEGGER_SW == 1)
-volatile uint8_t sysview_init = 0;
+
 #define SYSVIEW_WAIT_TIMEOUT_MS    5000U
 #endif
+
+
+bool system_init = false;
+
 
 // FreeRTOS example-code:
 void Task1(void *argument);
@@ -29,7 +35,7 @@ void rtg_main(void)
 #if (USE_SEGGER_SW == 1)
 	// Initialize SEGGER SystemView
 	SEGGER_SYSVIEW_Conf();
-	sysview_init = 1;
+	system_init = 1;
 #endif
 
 #if (RTG_RUN_UART_TX_TESTS == 1)

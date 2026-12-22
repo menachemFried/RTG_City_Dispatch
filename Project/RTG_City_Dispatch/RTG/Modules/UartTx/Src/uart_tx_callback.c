@@ -7,8 +7,8 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "uart_tx_callback.h"
-
 #include "FreeRTOS.h"
+#include "semphr.h"
 #include "uart_tx_semaphores.h"
 
 /* Private defines -----------------------------------------------------------*/
@@ -26,18 +26,28 @@
 /* Private functions ---------------------------------------------------------*/
 
 /* Exported functions --------------------------------------------------------*/
+
+/**
+ * @brief  Called in ISR context when USART3 finishes sending the active DMA block.
+ *         Releases the binary semaphore to wake UartTx_Task and triggers an
+ *         immediate context switch if UartTx_Task has higher priority.
+ * @param  huart: UART peripheral handle.
+ */
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
 {
-
-	portBASE_TYPE xHigherPriorityTaskWoken_give = pdFAIL;
+    if (huart == NULL)
+    {
+        return;
+    }
 
     if (huart->Instance == USART3)
     {
-    	xSemaphoreGiveFromISR(UartTxSemaphore_GetHandle(), &xHigherPriorityTaskWoken_give);
-
-    	portYIELD_FROM_ISR(xHigherPriorityTaskWoken_give);
+        SemaphoreHandle_t tx_sem = UartTx_Semaphore_GetHandle();
+        if (tx_sem != NULL)
+        {
+            BaseType_t higher_prio_task_woken = pdFALSE;
+            xSemaphoreGiveFromISR(tx_sem, &higher_prio_task_woken);
+            portYIELD_FROM_ISR(higher_prio_task_woken);
+        }
     }
-
-
-
 }

@@ -7,8 +7,9 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "uart_tx_queues.h"
+#include <stddef.h>
+#include "uart_tx_def.h"
 
-static QueueHandle_t UartTxQueue = NULL;
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -19,25 +20,44 @@ static QueueHandle_t UartTxQueue = NULL;
 /* Private constants ---------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
+static QueueHandle_t uart_tx_queue = NULL;
 
 /* Private function prototypes -----------------------------------------------*/
 
 /* Private functions ---------------------------------------------------------*/
 
 /* Exported functions --------------------------------------------------------*/
-bool UartTxQueues_Init(void)
+
+/**
+ * @brief  Creates the FreeRTOS command queue holding UartTx_QueueMsg_t items
+ *         passed by copy.
+ * @retval true if allocated successfully, false on heap exhaustion.
+ */
+bool UartTx_Queue_Init(void)
 {
-	UartTxQueue =  xQueueCreate(UART_TX_QUEUE_LEN, sizeof(UartTx_QueueMsg_t));
+	static bool initialized = false;
 
-	if(UartTxQueue == NULL)
-	{
-		return false;
-	}
+    if (initialized != false)
+    {
+        return false;
+    }
 
-	return true;
+    uart_tx_queue = xQueueCreate(UART_TX_QUEUE_LEN, sizeof(UartTx_QueueMsg_t));
+
+    if (uart_tx_queue == NULL)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
-QueueHandle_t UartTxQueue_GetHandle(void)
+/**
+ * @brief  Returns the UART TX queue handle to producer and consumer modules.
+ * @retval QueueHandle_t instance.
+ */
+QueueHandle_t UartTx_Queue_GetHandle(void)
 {
-    return UartTxQueue;
+    return uart_tx_queue;
 }

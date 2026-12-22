@@ -14,9 +14,10 @@ extern "C" {
 #endif
 
 /* Includes ------------------------------------------------------------------*/
+#include <stdbool.h>
 #include "FreeRTOS.h"
 #include "queue.h"
-#include "uart_tx_def.h"
+
 
 /* Exported defines ----------------------------------------------------------*/
 
@@ -29,8 +30,18 @@ extern "C" {
 /* Exported variables --------------------------------------------------------*/
 
 /* Exported functions prototypes ---------------------------------------------*/
-bool UartTxQueues_Init(void);
-QueueHandle_t UartTxQueue_GetHandle(void);
+
+/**
+ * @brief  Allocates the FreeRTOS command queue for UART TX messages.
+ * @retval true if queue creation succeeded, false otherwise.
+ */
+bool UartTx_Queue_Init(void);
+
+/**
+ * @brief  Returns the handle of the UART TX command queue.
+ * @retval QueueHandle_t of the TX queue, or NULL if uninitialized.
+ */
+QueueHandle_t UartTx_Queue_GetHandle(void);
 
 #ifdef __cplusplus
 }

@@ -6,6 +6,7 @@
  */
 
 /* Includes ------------------------------------------------------------------*/
+#include <stddef.h>
 #include "uart_tx_semaphores.h"
 
 /* Private defines -----------------------------------------------------------*/
@@ -19,7 +20,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 // Create storage for a pointer to a semaphore
-SemaphoreHandle_t semPtr = NULL;
+static SemaphoreHandle_t uart_tx_sem = NULL;
 
 
 /* Private function prototypes -----------------------------------------------*/
@@ -27,25 +28,39 @@ SemaphoreHandle_t semPtr = NULL;
 /* Private functions ---------------------------------------------------------*/
 
 /* Exported functions --------------------------------------------------------*/
-bool UartTxSemaphores_Init(void)
+
+/**
+ * @brief  Creates the binary semaphore signaled by HAL_UART_TxCpltCallback.
+ *         Note: xSemaphoreCreateBinary() initializes the semaphore in the
+ *         empty (taken) state so the first xSemaphoreTake() blocks until ISR.
+ * @retval true if allocated successfully, false otherwise.
+ */
+bool UartTx_Semaphore_Init(void)
 {
-    /* TODO: Create the UART TX DMA binary semaphore and validate the handle */
+	static bool initialized = false;
 
-	// Create a semaphore using the FreeRTOS Heap
-	semPtr = xSemaphoreCreateBinary();
+    if (initialized != false)
+    {
+        return false;
+    }
 
-    // Ensure the pointer is valid (semaphore created successfully)
-	configASSERT(semPtr != NULL);
+    uart_tx_sem = xSemaphoreCreateBinary();
+    configASSERT(uart_tx_sem != NULL);
 
-	if(semPtr == NULL)
-	{
-		return false;
-	}
+    if (uart_tx_sem == NULL)
+    {
+        return false;
+    }
 
-    return true;
+    initialized = true;
+    return initialized;
 }
 
-SemaphoreHandle_t UartTxSemaphore_GetHandle(void)
+/**
+ * @brief  Returns the DMA TX completion binary semaphore handle.
+ * @retval SemaphoreHandle_t instance.
+ */
+SemaphoreHandle_t UartTx_Semaphore_GetHandle(void)
 {
-	    return semPtr;
+    return uart_tx_sem;
 }

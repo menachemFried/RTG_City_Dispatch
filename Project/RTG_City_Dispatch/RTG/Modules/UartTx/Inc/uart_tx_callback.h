@@ -15,7 +15,6 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "usart.h"
-#include "uart_tx_def.h"
 
 /* Exported defines ----------------------------------------------------------*/
 
@@ -28,6 +27,11 @@ extern "C" {
 /* Exported variables --------------------------------------------------------*/
 
 /* Exported functions prototypes ---------------------------------------------*/
+
+/**
+ * @brief  HAL UART TX complete interrupt callback (overrides __weak HAL symbol).
+ * @param  huart: Pointer to the UART handle that finished transmitting.
+ */
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart);
 
 #ifdef __cplusplus
