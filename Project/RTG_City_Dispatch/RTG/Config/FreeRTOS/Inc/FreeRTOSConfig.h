@@ -1555,8 +1555,9 @@ unsigned long getRunTimeCounterValue(void);
 #define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS() configureTimerForRunTimeStats()
 #define portGET_RUN_TIME_COUNTER_VALUE() getRunTimeCounterValue()
 
-
-#define configCOMMAND_INT_MAX_OUTPUT_SIZE 256
+// Currently command tasks are printing to the console without the FreeRTOS+CLI buffer.
+#define configAPPLICATION_PROVIDES_cOutputBuffer 0
+#define configCOMMAND_INT_MAX_OUTPUT_SIZE 128
 
 /*-----------------------------------------------------------
  * Optional API functions (1 = include)

@@ -58,7 +58,7 @@ typedef struct
 {
     uint16_t cmd;                            /* Offset 0..1 (2B): command ID from UartTx_Cmd_t */
     uint16_t len;                            /* Offset 2..3 (2B): active payload length (0..256) */
-    uint8_t  data[UART_TX_MAX_MSG_LEN];      /* Offset 4..259 (256B): 4-byte aligned payload buffer */
+    char  data[UART_TX_MAX_MSG_LEN];      /* Offset 4..259 (256B): 4-byte aligned payload buffer */
 } UartTx_QueueMsg_t;
 
 /* Exported constants --------------------------------------------------------*/

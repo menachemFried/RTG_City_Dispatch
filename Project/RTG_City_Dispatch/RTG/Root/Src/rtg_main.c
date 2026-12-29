@@ -13,8 +13,9 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "uart_tx.h"
-#if (RTG_RUN_UART_TX_TESTS == 1)
-#include "uart_tx_tests.h"
+#if (RTG_RUN_UART_RX_TESTS == 1)
+#include "uart_rx.h"
+#include "uart_rx_tests.h"
 #endif
 
 /* Private defines -----------------------------------------------------------*/
@@ -22,7 +23,7 @@
 #define SYSVIEW_WAIT_TIMEOUT_MS    (5000U)
 #endif
 
-#if (RTG_RUN_UART_TX_TESTS == 0)
+#if (RTG_RUN_UART_RX_TESTS == 0)
 /* 512 words (2048 bytes) provides stack headroom for demo tasks */
 #define DEMO_TASK_STACK_WORDS      (512U)
 #endif
@@ -41,13 +42,13 @@
 volatile bool system_init = false;
 
 /* Private function prototypes -----------------------------------------------*/
-#if (RTG_RUN_UART_TX_TESTS == 0)
+#if (RTG_RUN_UART_RX_TESTS == 0)
 static void Task1(void *argument);
 static void Task2(void *argument);
 #endif
 
 /* Private functions ---------------------------------------------------------*/
-#if (RTG_RUN_UART_TX_TESTS == 0)
+#if (RTG_RUN_UART_RX_TESTS == 0)
 /**
  * @brief  Demo task 1: turns on blue LED (LD2) and toggles green LED (LD1).
  * @param  argument: Unused task parameter.
@@ -111,7 +112,9 @@ void rtg_main(void)
     RTG_PRINTF("Starting Application\r\n");
 
     /* 1. Initialize application drivers */
-    bool uart_tx_ok = UartTx_Init();
+    bool rtg_init_state = true;
+
+    rtg_init_state &= UartTx_Init();
 
 #if (USE_SEGGER_SW == 1)
     /* 2. Configure SEGGER SystemView tracing before starting the scheduler */
@@ -119,16 +122,18 @@ void rtg_main(void)
 #endif
 
     /* Mark drivers and tracing ready so tasks route RTG_PRINTF via UartTx DMA */
-    system_init = uart_tx_ok;
+    system_init = rtg_init_state;
+
+    rtg_init_state &= UartRx_Init();
 
     /* 3. Create tasks and start the FreeRTOS scheduler */
-#if (RTG_RUN_UART_TX_TESTS == 1)
-    if (UartTxTests_Setup(uart_tx_ok))
+#if (RTG_RUN_UART_RX_TESTS == 1)
+    if (UartRxTests_Setup(uart_rx_ok))
     {
         vTaskStartScheduler();
     }
 #else
-    if (uart_tx_ok)
+    if (rtg_init_state)
     {
         if (xTaskCreate(Task1, "task1", DEMO_TASK_STACK_WORDS, NULL, tskIDLE_PRIORITY + 3U, NULL) == pdPASS)
         {

@@ -43,6 +43,9 @@
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/Target/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwrb/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/CLI_Commands/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Queues/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Queues/Inc"/>
@@ -100,6 +103,9 @@
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/Target/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwrb/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/CLI_Commands/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Queues/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Queues/Inc"/>
@@ -219,6 +225,9 @@
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/Target/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwrb/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/CLI_Commands/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Queues/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Queues/Inc"/>
@@ -275,6 +284,9 @@
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwip/Target/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Middlewares/Lwrb/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/CLI_Commands/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Queues/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartRx/UartRx_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/UartTx/UartTx_Queues/Inc"/>

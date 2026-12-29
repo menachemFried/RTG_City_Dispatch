@@ -42,7 +42,10 @@ bool UartTx_Queue_Init(void)
         return false;
     }
 
-    uart_tx_queue = xQueueCreate(UART_TX_QUEUE_LEN, sizeof(UartTx_QueueMsg_t));
+    uart_tx_queue = xQueueCreate(UART_TX_QUEUE_LEN, sizeof(UartTx_QueueMsg_t))    ;
+
+    configASSERT(uart_tx_queue != NULL);
+
 
     if (uart_tx_queue == NULL)
     {
