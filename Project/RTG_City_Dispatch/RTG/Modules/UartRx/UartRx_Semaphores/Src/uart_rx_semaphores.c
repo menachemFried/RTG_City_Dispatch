@@ -19,7 +19,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 
-// Create storage for a pointer to a semaphore
+/* Storage for the UART RX event binary semaphore handle */
 static SemaphoreHandle_t uart_rx_sem = NULL;
 
 
@@ -30,14 +30,15 @@ static SemaphoreHandle_t uart_rx_sem = NULL;
 /* Exported functions --------------------------------------------------------*/
 
 /**
- * @brief  Creates the binary semaphore signaled by HAL_UARTEx_RxEventCallback().
+ * @brief  Creates the binary semaphore signaled by HAL_UARTEx_RxEventCallback()
+ *         when new DMA RX data arrives.
  *         Note: xSemaphoreCreateBinary() initializes the semaphore in the
  *         empty (taken) state so UartRx_Task blocks until the first RX event.
  * @retval true if allocated successfully, false on allocation failure or re-init.
  */
 bool UartRx_Semaphore_Init(void)
 {
-	static bool initialized = false;
+    static bool initialized = false;
 
     if (initialized != false)
     {
@@ -53,7 +54,7 @@ bool UartRx_Semaphore_Init(void)
     }
 
     initialized = true;
-    return initialized;;
+    return initialized;
 }
 
 /**

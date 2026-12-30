@@ -42,11 +42,11 @@ void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
 
     if (huart->Instance == USART3)
     {
-        SemaphoreHandle_t tx_sem = UartTx_Semaphore_GetHandle();
-        if (tx_sem != NULL)
+        SemaphoreHandle_t tx_sem_handle = UartTx_Semaphore_GetHandle();
+        if (tx_sem_handle != NULL)
         {
             BaseType_t higher_prio_task_woken = pdFALSE;
-            xSemaphoreGiveFromISR(tx_sem, &higher_prio_task_woken);
+            xSemaphoreGiveFromISR(tx_sem_handle, &higher_prio_task_woken);
             portYIELD_FROM_ISR(higher_prio_task_woken);
         }
     }

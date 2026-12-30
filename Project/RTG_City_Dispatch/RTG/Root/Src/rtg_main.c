@@ -13,8 +13,8 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "uart_tx.h"
-#if (RTG_RUN_UART_RX_TESTS == 1)
 #include "uart_rx.h"
+#if (RTG_RUN_UART_RX_TESTS == 1)
 #include "uart_rx_tests.h"
 #endif
 
@@ -112,9 +112,7 @@ void rtg_main(void)
     RTG_PRINTF("Starting Application\r\n");
 
     /* 1. Initialize application drivers */
-    bool rtg_init_state = true;
-
-    rtg_init_state &= UartTx_Init();
+    bool uart_tx_ok = UartTx_Init();
 
 #if (USE_SEGGER_SW == 1)
     /* 2. Configure SEGGER SystemView tracing before starting the scheduler */
@@ -122,12 +120,14 @@ void rtg_main(void)
 #endif
 
     /* Mark drivers and tracing ready so tasks route RTG_PRINTF via UartTx DMA */
-    system_init = rtg_init_state;
+    system_init = uart_tx_ok;
 
-    rtg_init_state &= UartRx_Init();
+    bool uart_rx_ok = UartRx_Init();
+    bool rtg_init_state = uart_tx_ok && uart_rx_ok;
 
     /* 3. Create tasks and start the FreeRTOS scheduler */
 #if (RTG_RUN_UART_RX_TESTS == 1)
+    (void)rtg_init_state;
     if (UartRxTests_Setup(uart_rx_ok))
     {
         vTaskStartScheduler();

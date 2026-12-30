@@ -55,3 +55,5 @@ dkms.conf
 *.dwo
 Project/Reference_Project/
 Project/Lib/FreeRTOS/FreeRTOS-Plus/Demo/
+Project/RTG_City_Dispatch/Debug/
+Workspace/.metadata/

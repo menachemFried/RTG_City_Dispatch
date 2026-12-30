@@ -87,7 +87,11 @@ typedef enum
 typedef struct
 {
   struct pbuf_custom pbuf_custom;
-  uint8_t buff[(ETH_RX_BUFFER_SIZE + 31) & ~31] __ALIGNED(32);
+  /* Full 32-byte guard bands isolate `buff` from pbuf_custom and LwIP memp
+   * overflow-check canaries regardless of MEM_ALIGNMENT (4) / MEMP_SIZE. */
+  uint8_t cache_guard_head[32];
+  uint8_t buff[(ETH_RX_BUFFER_SIZE + 31) & ~31];
+  uint8_t cache_guard_tail[32];
 } RxBuff_t;
 
 /* Variable Definitions */
@@ -918,6 +922,13 @@ void HAL_ETH_RxLinkCallback(void **pStart, void **pEnd, uint8_t *buff, uint16_t 
   struct pbuf **ppEnd = (struct pbuf **)pEnd;
   struct pbuf *p = NULL;
 
+  /* Invalidate D-Cache covering the RX DMA buffer BEFORE modifying pbuf fields.
+   * Align start down to 32B and expand length so the entire buffer is covered;
+   * cache_guard_head/tail in RxBuff_t prevent touching adjacent metadata. */
+  uintptr_t aligned_addr = (uintptr_t)buff & ~(uintptr_t)0x1FU;
+  int32_t   aligned_size = (int32_t)(Length + ((uintptr_t)buff - aligned_addr));
+  SCB_InvalidateDCache_by_Addr((uint32_t *)aligned_addr, aligned_size);
+
   /* Get the struct pbuf from the buff address. */
   p = (struct pbuf *)(buff - offsetof(RxBuff_t, buff));
   p->next = NULL;
@@ -943,9 +954,6 @@ void HAL_ETH_RxLinkCallback(void **pStart, void **pEnd, uint8_t *buff, uint16_t 
   {
     p->tot_len += Length;
   }
-
-  /* Invalidate data cache because Rx DMA's writing to physical memory makes it stale. */
-  SCB_InvalidateDCache_by_Addr((uint32_t *)buff, Length);
 
   /* USER CODE END HAL ETH RxLinkCallback */
 }

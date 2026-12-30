@@ -2,8 +2,7 @@
  ******************************************************************************
  * @file           : cli_commands.c
  * @brief          : FreeRTOS-Plus-CLI command definitions and callbacks for
- *                   the City Dispatch project ("welcome", "stats", "net",
- *                   "test").
+ *                   the City Dispatch project ("stats", "net", "test").
  *
  * Note: During the UartRx / CLI development stage, each command callback acts
  * as a placeholder that echoes back the received command (and optional
@@ -20,8 +19,7 @@
 #include "FreeRTOS.h"
 #include "FreeRTOS_CLI.h"
 #include "task.h"
-
-#include "rtg_main.h"
+#include "uart_rx.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -114,7 +112,7 @@ static const CLI_Command_Definition_t cli_cmd_test_def =
  */
 bool CLI_Commands_Init(void)
 {
-	static bool initialized = false;
+    static bool initialized = false;
 
     if (initialized != false)
     {
@@ -154,7 +152,10 @@ static BaseType_t prv_Stats_Command_Func(char *p_write_buffer,
     /* Ensure there is always a null terminator after each character written. */
     memset((void *)p_write_buffer, (int)0x00, (size_t)write_buffer_len );
 
-    snprintf(p_write_buffer, write_buffer_len, "Stats Command has received\r\n");
+    snprintf(p_write_buffer, write_buffer_len,
+             "Stats Command has received\r\nDropped CLI cmds: %lu\r\nDropped CLI chars: %lu\r\n",
+             (unsigned long)UartRx_GetDroppedCmdCount(),
+             (unsigned long)UartRx_GetDroppedCharCount());
 
     /* Command execution is complete */
     xReturn = pdFALSE;

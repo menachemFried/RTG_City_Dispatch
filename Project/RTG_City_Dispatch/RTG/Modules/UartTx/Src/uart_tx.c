@@ -145,16 +145,17 @@ bool UartTx_Init(void)
  */
 bool UartTx_Printf(const char *format, ...)
 {
-    if (format == NULL)
+    QueueHandle_t tx_queue_handle = UartTx_Queue_GetHandle();
+    if ((format == NULL) || (tx_queue_handle == NULL))
     {
         return false;
     }
 
-    char buff[UART_TX_MAX_MSG_LEN];
+    UartTx_QueueMsg_t queue_msg = {0};
     va_list args;
 
     va_start(args, format);
-    int written = vsnprintf(buff, sizeof(buff), format, args);
+    int written = vsnprintf(queue_msg.data, sizeof(queue_msg.data), format, args);
     va_end(args);
 
     if (written <= 0)
@@ -163,11 +164,12 @@ bool UartTx_Printf(const char *format, ...)
     }
 
     /* Clamp length if vsnprintf truncated the formatted string */
-    uint16_t len = ((size_t)written >= sizeof(buff))
-                 ? (uint16_t)(sizeof(buff) - 1U)
-                 : (uint16_t)written;
+    queue_msg.cmd = UART_TX_CMD_PRINT;
+    queue_msg.len = ((size_t)written >= sizeof(queue_msg.data))
+                  ? (uint16_t)(sizeof(queue_msg.data) - 1U)
+                  : (uint16_t)written;
 
-    return UartTx_Send(buff, len);
+    return (xQueueSend(tx_queue_handle, &queue_msg, portMAX_DELAY) == pdPASS);
 }
 
 /**
@@ -180,10 +182,10 @@ bool UartTx_Printf(const char *format, ...)
  */
 bool UartTx_Send(const char *data, uint16_t len)
 {
-    QueueHandle_t tx_queue = UartTx_Queue_GetHandle();
+    QueueHandle_t tx_queue_handle = UartTx_Queue_GetHandle();
 
     /* Validate input parameters and queue initialization state */
-    if ((data == NULL) || (tx_queue == NULL) || (len == 0U) || (len > UART_TX_MAX_MSG_LEN))
+    if ((data == NULL) || (tx_queue_handle == NULL) || (len == 0U) || (len > UART_TX_MAX_MSG_LEN))
     {
         return false;
     }
@@ -195,7 +197,7 @@ bool UartTx_Send(const char *data, uint16_t len)
     memcpy(queue_msg.data, data, len);
 
     /* Push to queue; blocks caller if queue is full to avoid dropping messages */
-    BaseType_t send_result = xQueueSend(tx_queue, &queue_msg, portMAX_DELAY);
+    BaseType_t send_result = xQueueSend(tx_queue_handle, &queue_msg, portMAX_DELAY);
     if (send_result != pdPASS)
     {
         return false;

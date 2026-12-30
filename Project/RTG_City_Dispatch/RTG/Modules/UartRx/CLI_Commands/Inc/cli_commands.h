@@ -32,9 +32,8 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 
 /**
- * @brief  Registers all project CLI commands ("welcome", "stats", "net",
- *         "test") with FreeRTOS-Plus-CLI (note: "help" is built-in).
- * @retval true if all commands registered successfully, false otherwise.
+ * @brief  Registers "stats", "net", and "test" with FreeRTOS-Plus-CLI.
+ * @retval true if all commands registered successfully, false on error or re-init.
  */
 bool CLI_Commands_Init(void);
 

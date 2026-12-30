@@ -19,22 +19,6 @@ extern "C" {
 
 /* Exported defines ----------------------------------------------------------*/
 
-/*
- * @brief Size of the circular buffer used by the DMA for UART reception.
- * @note  A larger buffer provides more tolerance to processing latency,
- *        preventing data loss if the parser task is delayed by higher-priority tasks.
- *        A size of 256 or 512 is a reasonable starting point.
- */
-#define DMA_RX_BUFFER_SIZE         256
-
-/*
- * @brief Size of the linear buffer used for assembling commands before parsing.
- * @note  This defines the maximum length of a single command the system can handle,
- *        including the delimiter.
- */
-#define CMD_ASSEMBLY_BUFFER_SIZE   128
-
-
 
 
 /* Exported macros -----------------------------------------------------------*/

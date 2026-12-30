@@ -31,16 +31,15 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 
 /**
- * @brief  Allocates the FreeRTOS queue that carries completed CLI command
- *         strings (char[UART_RX_MAX_CMD_LEN]) from producers (e.g. UartRx_Task)
- *         to UartRx_ProcessCmdTask.
- * @retval true if queue creation succeeded, false otherwise.
+ * @brief  Creates the FreeRTOS command queue holding UartRx_QueueMsg_t items
+ *         passed by copy.
+ * @retval true if allocated successfully, false on heap exhaustion or re-init.
  */
 bool UartRx_Queue_Init(void);
 
 /**
- * @brief  Returns the handle of the CLI command queue.
- * @retval QueueHandle_t of the command queue, or NULL if uninitialized.
+ * @brief  Returns the CLI command queue handle to producer and consumer tasks.
+ * @retval QueueHandle_t instance, or NULL if uninitialized.
  */
 QueueHandle_t UartRx_Queue_GetHandle(void);
 

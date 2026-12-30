@@ -31,19 +31,14 @@ static QueueHandle_t uart_rx_cmd_queue_handle = NULL;
 /* Exported functions --------------------------------------------------------*/
 
 /**
- * @brief  Creates the FreeRTOS command queue holding null-terminated CLI
- *         command strings passed by copy (UART_RX_MAX_CMD_LEN bytes per item).
+ * @brief  Creates the FreeRTOS command queue holding UartRx_QueueMsg_t items
+ *         passed by copy.
  * @retval true if allocated successfully, false on heap exhaustion or re-init.
  */
 bool UartRx_Queue_Init(void)
 {
-    /* TODO:
-     * 1. Guard against double initialization (static bool initialized).
-     * 2. Allocate uart_rx_cmd_queue = xQueueCreate(UART_RX_CMD_QUEUE_LEN, UART_RX_MAX_CMD_LEN).
-     * 3. configASSERT(uart_rx_cmd_queue != NULL) and return false if NULL.
-     * 4. Mark initialized = true and return true.
-     */
-	static bool initialized = false;
+
+    static bool initialized = false;
 
     if (initialized != false)
     {
@@ -69,6 +64,6 @@ bool UartRx_Queue_Init(void)
  */
 QueueHandle_t UartRx_Queue_GetHandle(void)
 {
-    /* Return uart_rx_cmd_queue. */
+    /* Return the CLI command queue handle */
     return uart_rx_cmd_queue_handle;
 }

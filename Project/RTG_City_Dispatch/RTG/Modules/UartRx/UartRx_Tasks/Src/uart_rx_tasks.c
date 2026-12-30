@@ -20,6 +20,7 @@
 #include "FreeRTOS_CLI.h"
 
 #include "main.h"
+#include "usart.h"
 #include "rtg_main.h"
 #include "uart_tx.h"
 #include "uart_rx_def.h"
@@ -38,16 +39,6 @@
 /* Private constants ---------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
-
-
-
-
-
-// Tracks the last position from which we read data in the DMA circular buffer.
-// This is essential for calculating the position and length of new data.
-static size_t last_dma_read_pos = 0;
-
-
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -127,71 +118,73 @@ void UartRx_Task(void *argument)
 {
     (void)argument;
 
-    /* TODO:
-     * 1. Fetch rx_sem = UartRx_Semaphore_GetHandle().
-     *    If (rx_sem == NULL) { vTaskDelete(NULL); return; }
-     * 2. Infinite loop:
-     *    if (xSemaphoreTake(rx_sem, portMAX_DELAY) == pdTRUE)
-     *    {
-     *        UartRx_ProcessDmaBuffer();
-     *    }
-     */
-
-
-    /* Validate required handles once at task startup */
-    SemaphoreHandle_t rx_sem   = UartRx_Semaphore_GetHandle();
-
-    if (rx_sem == NULL)
+    /* Validate required handle once at task startup */
+    SemaphoreHandle_t rx_sem_handle = UartRx_Semaphore_GetHandle();
+    if (rx_sem_handle == NULL)
     {
         vTaskDelete(NULL);
         return;
     }
 
 
+    /* Compute queue-wait budget once from CubeMX-configured USART3 baud rate */
+    uint32_t queue_wait_ms = (huart3.Init.BaudRate > 0U)
+                             ? UART_RX_QUEUE_WAIT_MS(huart3.Init.BaudRate)
+                             : 0UL;
+    TickType_t queue_wait_ticks = pdMS_TO_TICKS(queue_wait_ms);
+
     while(1)
     {
-		/* Block task until HAL_UART_RxCpltCallback gives the semaphore on RX complete */
-		xSemaphoreTake(rx_sem, portMAX_DELAY);
-
-        // Calculate the current position of the DMA write pointer in the circular buffer.
-        // The NDTR register counts down from the total buffer size.
-        // We read this volatile register only ONCE per wakeup to ensure atomicity.
-        size_t current_pos = DMA_RX_BUFFER_SIZE - __HAL_DMA_GET_COUNTER(&hdma_usart3_rx);
-
-        // If the position hasn't changed, it might be a spurious wakeup. Ignore.
-        if (current_pos == last_dma_read_pos)
+        /* Block task until HAL_UARTEx_RxEventCallback gives the semaphore */
+        if (xSemaphoreTake(rx_sem_handle, portMAX_DELAY) == pdTRUE)
         {
-            continue;
-        }
+            /* Read live DMA NDTR once per wakeup (counts down from buffer size) */
+            size_t current_pos = UART_RX_DMA_BUFF_SIZE - __HAL_DMA_GET_COUNTER(&hdma_usart3_rx);
 
-        // Check if the DMA has wrapped around the buffer.
-        if (current_pos > last_dma_read_pos)
-        {
-            // Linear read: new data is in a single contiguous block.
-            size_t new_data_len = current_pos - last_dma_read_pos;
-            UartRx_ProcessData(&uart_rx_dma_buff[last_dma_read_pos], new_data_len);
-        }
-        else
-        {
-            // Wrap-around read: new data is in two parts.
-            // Part 1: From the last read position to the end of the buffer.
-            size_t new_data_len_part1 = DMA_RX_BUFFER_SIZE - last_dma_read_pos;
-            UartRx_ProcessData(&uart_rx_dma_buff[last_dma_read_pos], new_data_len_part1);
-
-            // Part 2: From the beginning of the buffer to the current position.
-            if (current_pos > 0)
+            /* Normalize NDTR == 0 (exact wrap point) to index 0 */
+            if (current_pos >= UART_RX_DMA_BUFF_SIZE)
             {
-            	UartRx_ProcessData(uart_rx_dma_buff, current_pos);
+                current_pos = 0U;
+            }
+
+            /* Process only when new bytes arrived since the last read */
+            if (current_pos != last_dma_read_pos)
+            {
+                /* Compute one shared queue-wait deadline for this entire DMA wakeup */
+                TickType_t wait_deadline_tick = xTaskGetTickCount() + queue_wait_ticks;
+
+                /* Invalidate D-Cache so CPU reads fresh bytes written by DMA to SRAM */
+                SCB_InvalidateDCache_by_Addr((uint32_t *)uart_rx_dma_buff, (int32_t)UART_RX_DMA_BUFF_SIZE);
+
+                size_t old_pos = last_dma_read_pos;
+                if (current_pos > old_pos)
+                {
+                    /* Linear read: new data is in a single contiguous block */
+                    size_t new_data_len = current_pos - old_pos;
+                    UartRx_ProcessData(&uart_rx_dma_buff[old_pos], (uint16_t)new_data_len, wait_deadline_tick);
+                }
+                else
+                {
+                    /* Wrap-around read: tail of buffer, then head from index 0 */
+                    size_t new_data_len_part1 = UART_RX_DMA_BUFF_SIZE - old_pos;
+                    UartRx_ProcessData(&uart_rx_dma_buff[old_pos], (uint16_t)new_data_len_part1, wait_deadline_tick);
+
+                    if (current_pos > 0U)
+                    {
+                        UartRx_ProcessData(uart_rx_dma_buff, (uint16_t)current_pos, wait_deadline_tick);
+                    }
+                }
+
+                /* Update read cursor only if an error ISR did not reset it to 0 meanwhile */
+                taskENTER_CRITICAL();
+                if (last_dma_read_pos == old_pos)
+                {
+                    last_dma_read_pos = current_pos;
+                }
+                taskEXIT_CRITICAL();
             }
         }
-
-        // Update the last read position for the next iteration.
-        last_dma_read_pos = current_pos;
-
     }
-
-
-
 
     vTaskDelete(NULL);
 }
@@ -264,16 +257,25 @@ void UartRx_ProcessCmdTask(void *argument)
 		         * command interpreter is called repeatedly until it returns
 		         * pdFALSE	(indicating there is no more output) as it might
 		         * generate more than one string. */
-		        do
-		        {
+                do
+                {
+                    /* Clear first byte so empty responses never re-print stale text */
+                    cli_out_buff[0] = '\0';
 
-		            /* Get the next output string from the command interpreter. */
-		        	xReturn = FreeRTOS_CLIProcessCommand( queue_cmd_msg.data, cli_out_buff, configCOMMAND_INT_MAX_OUTPUT_SIZE );
+                    /* Get the next output string from the command interpreter */
+                    xReturn = FreeRTOS_CLIProcessCommand(queue_cmd_msg.data,
+                                                         cli_out_buff,
+                                                         configCOMMAND_INT_MAX_OUTPUT_SIZE);
 
+                    /* Write non-empty output to the UART */
+                    if (cli_out_buff[0] != '\0')
+                    {
+                        RTG_PRINTF("%s", cli_out_buff);
+                    }
+                } while (xReturn != pdFALSE);
 
-		            /* Write the generated string to the UART. */
-		        	RTG_PRINTF("%s", cli_out_buff);
-		        } while( xReturn != pdFALSE );
+                /* Print interactive prompt when command output completes */
+                RTG_PRINTF("%s", UART_RX_PROMPT);
 
 			}
 		}

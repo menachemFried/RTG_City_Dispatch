@@ -30,18 +30,19 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 
 /**
- * @brief  HAL UART RX event interrupt callback (overrides __weak HAL symbol).
- *         Invoked on DMA Half-Transfer (HT), Transfer-Complete (TC), or UART
- *         IDLE line detection when using HAL_UARTEx_ReceiveToIdle_DMA().
+ * @brief  Called in ISR context on USART3 DMA HT, TC, or UART IDLE line event
+ *         (overrides __weak HAL symbol). Releases the RX binary semaphore to
+ *         wake UartRx_Task and requests a context switch if needed.
  * @param  huart: Pointer to the UART handle that generated the RX event.
- * @param  Size:  Current DMA write position in the circular RX buffer.
+ * @param  Size:  Current DMA write index (unused directly; UartRx_Task reads
+ *                the live hardware NDTR counter to coalesce back-to-back IRQs).
  */
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size);
 
 /**
- * @brief  HAL UART error interrupt callback (overrides __weak HAL symbol).
- *         Invoked on RX errors (Overrun, Framing, Noise, Parity) so the module
- *         can recover and restart Circular DMA reception.
+ * @brief  Called in ISR context when a USART3 error (ORE, FE, NE, PE) occurs
+ *         (overrides __weak HAL symbol). Restarts Circular DMA RX so reception
+ *         never stalls permanently.
  * @param  huart: Pointer to the UART handle that encountered an error.
  */
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart);

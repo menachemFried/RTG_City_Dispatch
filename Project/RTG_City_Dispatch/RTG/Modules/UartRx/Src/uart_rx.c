@@ -64,6 +64,7 @@
 #include "usart.h"
 #include "FreeRTOS.h"
 #include "queue.h"
+#include "task.h"
 #include "uart_tx.h"
 #include "cli_commands.h"
 #include "uart_rx_queues.h"
@@ -82,7 +83,17 @@
 
 // The circular buffer that the DMA will write incoming UART data into.
 // Declared as a correctly sized array as per the project requirements.
+_Static_assert((UART_RX_DMA_BUFF_SIZE % 32U) == 0U, "UART_RX_DMA_BUFF_SIZE must be a multiple of 32 bytes");
 uint8_t uart_rx_dma_buff[UART_RX_DMA_BUFF_SIZE] __attribute__((aligned(32))) = {0};
+
+/* Tracks the last byte position read from the DMA circular buffer */
+volatile size_t last_dma_read_pos = 0U;
+
+/* Counts completed CLI commands dropped because the command queue was full */
+static volatile uint32_t uart_rx_dropped_cmds = 0U;
+
+/* Counts printable characters dropped because the command buffer was full */
+static volatile uint32_t uart_rx_dropped_chars = 0U;
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -92,56 +103,45 @@ uint8_t uart_rx_dma_buff[UART_RX_DMA_BUFF_SIZE] __attribute__((aligned(32))) = {
 
 /**
  * @brief  Initializes all UART RX module resources in dependency order:
- *         Binary Semaphore -> Command Queue -> CLI Commands -> Circular DMA
+ *         Binary Semaphore -> Command Queue -> CLI Commands -> Circular DMA RX
  *         -> Tasks (UartRx_Task + UartRx_ProcessCmdTask).
  * @retval true if initialization succeeded, false on any error or re-init.
  */
 bool UartRx_Init(void)
 {
-    /* TODO:
-     * 1. Guard against double initialization (static bool initialized).
-     * 2. Call UartRx_Semaphore_Init().
-     * 3. Call UartRx_Queue_Init() to create the CLI command queue.
-     * 4. Call CLI_Commands_Init() to register CLI commands.
-     * 5. Call UartRx_StartDma() to begin circular DMA reception.
-     * 6. Call UartRx_Task_Init() to spawn UartRx_Task and UartRx_ProcessCmdTask.
-     * 7. Mark initialized = true and return true.
-     */
-
-	static bool initialized = false;
+    static bool initialized = false;
 
     if (initialized != false)
     {
         return false;
     }
 
-
-    /* Create the FreeRTOS command queue that buffers incoming print requests */
-    if (UartRx_Queue_Init() == false)
-    {
-        return false;
-    }
-
-    /* Create the binary semaphore signaled by DMA RX complete ISR */
+    /* 1. Create the binary semaphore signaled by USART3 RX event ISR */
     if (UartRx_Semaphore_Init() == false)
     {
         return false;
     }
 
-    /* Spawn the gate-keeper task that drains the queue and drives UART TX DMA */
-    if (UartRx_Task_Init() == false)
+    /* 2. Create the CLI command queue holding completed UartRx_QueueMsg_t lines */
+    if (UartRx_Queue_Init() == false)
     {
         return false;
     }
 
-
+    /* 3. Register CLI commands with FreeRTOS-Plus-CLI before tasks can call them */
     if (CLI_Commands_Init() == false)
     {
         return false;
     }
 
-
+    /* 4. Start USART3 Circular DMA reception to IDLE */
     if (UartRx_StartDma() == false)
+    {
+        return false;
+    }
+
+    /* 5. Spawn UartRx_Task and UartRx_ProcessCmdTask last so all resources are ready */
+    if (UartRx_Task_Init() == false)
     {
         return false;
     }
@@ -152,84 +152,98 @@ bool UartRx_Init(void)
 
 /**
  * @brief  Starts or restarts USART3 Circular DMA reception to IDLE and resets
- *         the tracked read index (`uart_rx_old_pos`) to 0.
+ *         the tracked read position to 0.
  * @retval true if HAL_UARTEx_ReceiveToIdle_DMA() succeeded, false otherwise.
  */
 bool UartRx_StartDma(void)
 {
-    /* TODO:
-     * 1. Reset uart_rx_old_pos = 0U.
-     * 2. Start HAL_UARTEx_ReceiveToIdle_DMA(&huart3, uart_rx_dma_buf, UART_RX_DMA_BUFF_SIZE).
-     * 3. Return (status == HAL_OK).
-     */
-	HAL_StatusTypeDef status = HAL_UARTEx_ReceiveToIdle_DMA(&huart3, uart_rx_dma_buff, UART_RX_DMA_BUFF_SIZE);
-	return (status == HAL_OK);
+    /* Do not touch last_dma_read_pos while RX DMA is still active */
+    if (huart3.RxState != HAL_UART_STATE_READY)
+    {
+        return false;
+    }
+
+    size_t prev_pos = last_dma_read_pos;
+    last_dma_read_pos = 0U;
+
+    HAL_StatusTypeDef status = HAL_UARTEx_ReceiveToIdle_DMA(&huart3, uart_rx_dma_buff, UART_RX_DMA_BUFF_SIZE);
+    if (status != HAL_OK)
+    {
+        last_dma_read_pos = prev_pos;
+        return false;
+    }
+
+    return true;
 }
 
 /**
- * @brief  Feeds a slice of raw incoming bytes one byte at a time into
- *         UartRx_ProcessChar().
- * @param  data: Pointer to incoming bytes (must not be NULL).
- * @param  len:  Number of bytes to process.
+ * @brief  Processes a slice of raw incoming UART bytes by passing each byte
+ *         in order to UartRx_ProcessChar() with the shared wait deadline.
+ * @param  data:               Pointer to the incoming byte slice (must not be NULL).
+ * @param  len:                Number of bytes in `data` (ignored if 0).
+ * @param  wait_deadline_tick: FreeRTOS tick deadline capping total queue-wait
+ *                             time across this entire DMA wakeup.
  */
-void UartRx_ProcessData(const uint8_t *data, uint16_t len)
+void UartRx_ProcessData(const uint8_t *data, uint16_t len, TickType_t wait_deadline_tick)
 {
-    (void)data;
-    (void)len;
-
-    /* TODO:
-     * 1. Validate arguments: if ((data == NULL) || (len == 0U)) return.
-     * 2. Loop through each byte and call UartRx_ProcessChar(data[i]).
-     */
-
-    /* Validate input parameters and queue initialization state */
-    if ((data == NULL) || (len == 0U) || (len > (UART_RX_DMA_BUFF_SIZE)))
+    /* Validate input pointer and byte count */
+    if ((data == NULL) || (len == 0U) || (len > UART_RX_DMA_BUFF_SIZE))
     {
         return;
     }
 
-    for (int i = 0; i < len; ++i)
+    for (uint16_t i = 0U; i < len; ++i)
     {
-    	UartRx_ProcessChar(data[i]);
-	}
-
+    	UartRx_ProcessChar(data[i], wait_deadline_tick);
+    }
 }
 
 /**
- * @brief  Handles a single incoming UART byte for the CLI line editor.
- *         Enqueues completed lines non-blocking into the CLI command queue
- *         for asynchronous execution by UartRx_ProcessCmdTask.
- * @param  chr: Single incoming byte from the UART RX stream.
+ * @brief  Processes a single incoming UART byte for the CLI line editor.
+ *         Enqueues completed null-terminated command lines using the remaining
+ *         time left in `wait_deadline_tick` (non-blocking once expired).
+ * @param  chr:                Single incoming UART byte to process.
+ * @param  wait_deadline_tick: FreeRTOS tick deadline capping total queue-wait
+ *                             time across this entire DMA wakeup.
  */
-void UartRx_ProcessChar(uint8_t chr)
+void UartRx_ProcessChar(uint8_t chr, TickType_t wait_deadline_tick)
 {
 	static UartRx_QueueMsg_t queue_cmd_msg = {UART_RX_CMD_COMMAND, 0x0};
 
-
-    (void)chr;
-
-
-    QueueHandle_t rx_queue = UartRx_Queue_GetHandle();
+    QueueHandle_t rx_queue_handle = UartRx_Queue_GetHandle();
 
     /* Validate input parameters and queue initialization state */
-    if (rx_queue == NULL)
+    if (rx_queue_handle == NULL)
     {
         return;
     }
 
 
-	if( chr == '\n' )
-	{
+    if (chr == '\n')
+    {
+        /* Always null-terminate before sending to FreeRTOS-Plus-CLI */
+        queue_cmd_msg.data[queue_cmd_msg.len] = '\0';
 
-		xQueueSend(rx_queue, &queue_cmd_msg, portMAX_DELAY);
+        if (queue_cmd_msg.len > 0U)
+        {
+            /* Compute remaining wait time from this wakeup's shared budget */
+            TickType_t wait_ticks = 0U;
+            int32_t remaining = (int32_t)(wait_deadline_tick - xTaskGetTickCount());
+            if (remaining > 0)
+            {
+                wait_ticks = (TickType_t)remaining;
+            }
 
-		/* All the strings generated by the command processing
-		 * have been sent.  Clear the input string ready to receive
-		 * the next command. */
-		memset( queue_cmd_msg.data, 0x00, queue_cmd_msg.len );
-		queue_cmd_msg.len = 0;
+            if (xQueueSend(rx_queue_handle, &queue_cmd_msg, wait_ticks) != pdPASS)
+            {
+                uart_rx_dropped_cmds++;
+            }
+        }
 
-	}
+        /* Clear the input buffer ready to receive the next command */
+        memset(queue_cmd_msg.data, 0x00, queue_cmd_msg.len);
+        queue_cmd_msg.len = 0U;
+    }
 	else
 	{
 		if( chr == '\r' )
@@ -237,7 +251,7 @@ void UartRx_ProcessChar(uint8_t chr)
 			/* Ignore the character.  Newlines are used to
 			 * detect the end of the input string. */
 		}
-		else if( chr == '\b' )
+        else if ((chr == '\b') || (chr == 0x7FU))
 		{
 			/* Backspace was pressed.  Erase the last character
 			 * in the string - if any. */
@@ -247,20 +261,57 @@ void UartRx_ProcessChar(uint8_t chr)
 				queue_cmd_msg.data[ queue_cmd_msg.len ] = '\0';
 			}
 		}
-		else
+        else if (chr == '\t')
+        {
+            /* Expand Tab into four spaces while respecting buffer limit */
+            for (uint8_t s = 0U; s < 4U; s++)
+            {
+                if (queue_cmd_msg.len < (UART_RX_MAX_CMD_LEN - 1U))
+                {
+                    queue_cmd_msg.data[queue_cmd_msg.len] = ' ';
+                    queue_cmd_msg.len++;
+                }
+                else
+                {
+                    uart_rx_dropped_chars++;
+                }
+            }
+        }
+        else if (isprint((int)chr))
 		{
 			/* A character was entered.  Add it to the string
 			 * entered so far.  When a \n is entered the complete
 			 * string will be passed to the command interpreter. */
-			if( queue_cmd_msg.len < UART_RX_MAX_MSG_LEN )
-			{
-				queue_cmd_msg.data[ queue_cmd_msg.len ] = chr;
-				queue_cmd_msg.len++;
-			}
+            if (queue_cmd_msg.len < (UART_RX_MAX_CMD_LEN - 1U))
+            {
+                queue_cmd_msg.data[queue_cmd_msg.len] = chr;
+                queue_cmd_msg.len++;
+            }
+            else
+            {
+                uart_rx_dropped_chars++;
+            }
 		}
 	}
 
 }
 
+/**
+ * @brief  Returns the number of completed CLI commands dropped because the
+ *         command queue remained full past the wakeup wait budget.
+ * @retval Total dropped command count since boot.
+ */
+uint32_t UartRx_GetDroppedCmdCount(void)
+{
+    return uart_rx_dropped_cmds;
+}
 
-
+/**
+ * @brief  Returns the number of printable characters dropped because the
+ *         command line buffer reached UART_RX_MAX_CMD_LEN - 1.
+ * @retval Total dropped character count since boot.
+ */
+uint32_t UartRx_GetDroppedCharCount(void)
+{
+    return uart_rx_dropped_chars;
+}

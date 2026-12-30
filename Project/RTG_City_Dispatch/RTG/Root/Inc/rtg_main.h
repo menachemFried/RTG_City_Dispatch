@@ -28,7 +28,7 @@ extern "C" {
 /* Exported defines ----------------------------------------------------------*/
 
 /* Set to 1 to boot directly into the UartRx TDD test runner, 0 for normal app */
-#define RTG_RUN_UART_RX_TESTS      (1)
+#define RTG_RUN_UART_RX_TESTS      (0)
 
 /* Exported macros -----------------------------------------------------------*/
 

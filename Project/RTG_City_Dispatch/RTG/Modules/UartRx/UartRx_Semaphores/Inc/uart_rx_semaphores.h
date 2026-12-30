@@ -31,15 +31,17 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 
 /**
- * @brief  Allocates the binary semaphore used to signal UartRx_Task from
- *         HAL_UARTEx_RxEventCallback() when new DMA RX data arrives.
- * @retval true if created successfully, false otherwise.
+ * @brief  Creates the binary semaphore signaled by HAL_UARTEx_RxEventCallback()
+ *         when new DMA RX data arrives.
+ *         Note: xSemaphoreCreateBinary() initializes the semaphore in the
+ *         empty (taken) state so UartRx_Task blocks until the first RX event.
+ * @retval true if allocated successfully, false on allocation failure or re-init.
  */
 bool UartRx_Semaphore_Init(void);
 
 /**
- * @brief  Returns the handle of the UART RX event binary semaphore.
- * @retval SemaphoreHandle_t instance, or NULL if uninitialized.
+ * @brief  Returns the UART RX event binary semaphore handle.
+ * @retval SemaphoreHandle_t instance, or NULL if not initialized.
  */
 SemaphoreHandle_t UartRx_Semaphore_GetHandle(void);
 
