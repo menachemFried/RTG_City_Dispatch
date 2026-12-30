@@ -52,14 +52,15 @@
 #include "FreeRTOS_CLI.h"
 #include "uart_tx.h"
 #include "uart_tx_def.h"
-#include "uart_tx_queues.h"
+#include "uart_tx_in_queue.h"
 #include "uart_rx.h"
 #include "uart_rx_def.h"
 #include "uart_rx_callback.h"
 #include "cli_commands.h"
-#include "uart_rx_queues.h"
-#include "uart_rx_semaphores.h"
-#include "uart_rx_tasks.h"
+#include "uart_rx_out_queue.h"
+#include "uart_rx_in_semaphore.h"
+#include "uart_rx_task.h"
+#include "uart_rx_cmd_task.h"
 
 /* Private defines -----------------------------------------------------------*/
 #define TEST_RUNNER_STACK_WORDS        (768U)

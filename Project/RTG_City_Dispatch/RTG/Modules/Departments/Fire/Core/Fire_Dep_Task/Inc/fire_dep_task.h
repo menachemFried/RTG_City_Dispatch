@@ -1,0 +1,49 @@
+/**
+ ******************************************************************************
+ * @file           : fire_dep_task.h
+ * @brief          : Core department routing task for the Fire module.
+ ******************************************************************************
+ */
+
+/* Define to prevent recursive inclusion -------------------------------------*/
+#ifndef FIRE_DEP_TASK_H_
+#define FIRE_DEP_TASK_H_
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* Includes ------------------------------------------------------------------*/
+#include <stdbool.h>
+
+/* Exported defines ----------------------------------------------------------*/
+
+/* Exported macros -----------------------------------------------------------*/
+
+/* Exported types ------------------------------------------------------------*/
+
+/* Exported constants --------------------------------------------------------*/
+
+/* Exported variables --------------------------------------------------------*/
+
+/* Exported functions prototypes ---------------------------------------------*/
+/**
+ * @brief  Spawns Fire_DepartmentTask, which drains the 3 In severity queues
+ *         in strict priority order and forwards events to the Out work queue.
+ * @retval true if xTaskCreate returned pdPASS, false on error or re-init.
+ */
+bool Fire_DepTask_Init(void);
+
+/**
+ * @brief  Main loop of Fire_DepartmentTask.
+ *         Blocks on the In counting semaphore, pops the highest-severity event
+ *         available (Critical -> Warning -> Notice), and sends it to the Out work queue.
+ * @param  argument: Optional FreeRTOS task parameter (unused).
+ */
+void Fire_DepartmentTask(void *argument);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* FIRE_DEP_TASK_H_ */

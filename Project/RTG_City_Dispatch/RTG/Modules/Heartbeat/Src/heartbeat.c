@@ -1,13 +1,12 @@
 /**
  ******************************************************************************
  * @file           : heartbeat.c
- * @brief          : Template entry point for the Heartbeat LED module.
+ * @brief          : Template entry point for the Heartbeat LED indicator module.
  ******************************************************************************
  */
 
 /* Includes ------------------------------------------------------------------*/
 #include "heartbeat.h"
-#include "heartbeat_tasks.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -24,9 +23,12 @@
 /* Private functions ---------------------------------------------------------*/
 
 /* Exported functions --------------------------------------------------------*/
-
+/**
+ * @brief  Initializes the Heartbeat module by creating Heartbeat_Task.
+ * @retval true if task creation succeeded, false on error or re-init.
+ */
 bool Heartbeat_Init(void)
 {
-    return Heartbeat_Task_Init();
+    /* TODO: Guard double init and call Heartbeat_Task_Init(). */
+    return false;
 }
-
