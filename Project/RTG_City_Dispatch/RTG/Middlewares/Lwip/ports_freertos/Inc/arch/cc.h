@@ -120,11 +120,12 @@ typedef uintptr_t mem_ptr_t;
 /* prototypes for printf() and abort() */
 #include <stdio.h>
 #include <stdlib.h>
+#include "rtg_main.h"
 /* Plaform specific diagnostic output */
 #define LWIP_PLATFORM_DIAG(x)                                                                                                      \
     do                                                                                                                             \
     {                                                                                                                              \
-        printf x;                                                                                                                  \
+        RTG_PRINTF x;                                                                                                              \
     } while (0)
 
 #define LWIP_PLATFORM_ASSERT(x)                                                                                                    \

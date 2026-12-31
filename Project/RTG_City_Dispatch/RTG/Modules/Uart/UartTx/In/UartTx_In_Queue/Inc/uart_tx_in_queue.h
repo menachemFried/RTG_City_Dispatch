@@ -35,13 +35,13 @@ extern "C" {
  * @brief  Allocates the FreeRTOS command queue for UART TX messages.
  * @retval true if queue creation succeeded, false otherwise.
  */
-bool UartTx_Queue_Init(void);
+bool UartTx_InQueue_Init(void);
 
 /**
  * @brief  Returns the handle of the UART TX command queue.
  * @retval QueueHandle_t of the TX queue, or NULL if uninitialized.
  */
-QueueHandle_t UartTx_Queue_GetHandle(void);
+QueueHandle_t UartTx_InQueue_GetHandle(void);
 
 #ifdef __cplusplus
 }

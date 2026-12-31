@@ -7,6 +7,9 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "police_dep_task.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "police_def.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -29,8 +32,30 @@
  */
 bool Police_DepTask_Init(void)
 {
-    /* TODO: Guard double init and call xTaskCreate(Police_DepartmentTask, ...). */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    BaseType_t task_created = xTaskCreate(
+        Police_DepartmentTask,
+        POLICE_DEPT_TASK_NAME,
+        POLICE_DEPT_TASK_STACK_WORDS,
+        NULL,
+        POLICE_DEPT_TASK_PRIORITY,
+        NULL);
+
+    configASSERT(task_created == pdPASS);
+
+    if (task_created != pdPASS)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**
@@ -52,7 +77,8 @@ void Police_DepartmentTask(void *argument)
      *    c. Pop Critical -> Warning -> Notice (timeout 0) and enqueue into out_queue_handle.
      */
     (void)argument;
-    for (;;)
+    while (1)
     {
+        vTaskDelay(pdMS_TO_TICKS(10U));
     }
 }

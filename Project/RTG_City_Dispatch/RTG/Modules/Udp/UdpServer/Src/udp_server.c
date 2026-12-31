@@ -7,6 +7,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "udp_server.h"
+#include "udp_server_task.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -29,8 +30,20 @@
  */
 bool UdpServer_Init(void)
 {
-    /* TODO: Guard double init and call UdpServer_Task_Init(). */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    if (UdpServer_Task_Init() == false)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**

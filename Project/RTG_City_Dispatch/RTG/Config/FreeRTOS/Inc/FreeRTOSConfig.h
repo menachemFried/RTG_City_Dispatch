@@ -54,7 +54,7 @@ void configureTimerForRunTimeStats(void);
 unsigned long getRunTimeCounterValue(void);
 #endif
 
-#define USE_SEGGER_SW 0
+#define USE_SEGGER_SW 1
 
 /* clang-format off */
 //-------- <<< Use Configuration Wizard in Context Menu >>> --------------------
@@ -599,7 +599,7 @@ unsigned long getRunTimeCounterValue(void);
 //  <i> or heap_4.c are included in the build.  This value is defaulted to 4096 bytes
 //  <i> but it must be tailored to each application.  Note the heap will appear in
 //  <i> the .bss section.  See https://www.freertos.org/a00111.html.
-#define configTOTAL_HEAP_SIZE 221184 /* 216 KiB */
+#define configTOTAL_HEAP_SIZE 233472 /* 228 KiB */
 
 /* Set configAPPLICATION_ALLOCATED_HEAP to 1 to have the application allocate
  * the array used as the FreeRTOS heap.  Set to 0 to have the linker allocate

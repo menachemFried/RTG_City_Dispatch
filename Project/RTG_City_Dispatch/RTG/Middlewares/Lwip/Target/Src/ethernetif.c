@@ -34,6 +34,7 @@
 #include "lwip/tcpip.h"
 #include "netif/etharp.h"
 #include "netif/ethernet.h"
+#include "rtg_main.h"
 
 /* Private define ------------------------------------------------------------*/
 /* The time to block waiting for input. */
@@ -258,7 +259,7 @@ static void low_level_init(struct netif *netif)
   MACAddr[5] = (uint8_t)((uidW0 & 0x000000FF) >> 0);
 
   heth.Init.MACAddr = &MACAddr[0];
-  printf("MACAddr: %X:%X:%X:%X:%X:%X\r\n", MACAddr[0], MACAddr[1], MACAddr[2], MACAddr[3], MACAddr[4], MACAddr[5]);
+  RTG_PRINTF("MACAddr: %X:%X:%X:%X:%X:%X\r\n", MACAddr[0], MACAddr[1], MACAddr[2], MACAddr[3], MACAddr[4], MACAddr[5]);
   heth.Init.MediaInterface = HAL_ETH_RMII_MODE;
   heth.Init.TxDesc = DMATxDscrTab;
   heth.Init.RxDesc = DMARxDscrTab;
@@ -318,7 +319,7 @@ static void low_level_init(struct netif *netif)
               ETHERNETIF_INPUT_THREAD_PRIORITY, &sEthernetIfInputHandle);
   if (sEthernetIfInputHandle == NULL)
   {
-    printf("Failed to create EthernetIfInputTask !\r\n");
+    RTG_PRINTF("Failed to create EthernetIfInputTask !\r\n");
   }
 
 
@@ -836,7 +837,7 @@ void EthernetLinkTask(void *p_argument)
       netif_set_down(netif);
       netif_set_link_down(netif);
       /* USER CODE BEGIN */
-      printf("Ethernet link down\r\n");
+      RTG_PRINTF("Ethernet link down\r\n");
       /* USER CODE END */
     }
     else if(!netif_is_link_up(netif) && (PHYLinkState > LAN8742_STATUS_LINK_DOWN))
@@ -878,7 +879,7 @@ void EthernetLinkTask(void *p_argument)
         netif_set_up(netif);
         netif_set_link_up(netif);
         /* USER CODE BEGIN */
-        printf("Ethernet link up\r\n");
+        RTG_PRINTF("Ethernet link up\r\n");
         /* USER CODE END */
         linkchanged = 0U;
       }

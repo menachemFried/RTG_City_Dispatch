@@ -77,7 +77,7 @@ void UartRx_Task(void *argument)
     (void)argument;
 
     /* Validate required handle once at task startup */
-    SemaphoreHandle_t rx_sem_handle = UartRx_Semaphore_GetHandle();
+    SemaphoreHandle_t rx_sem_handle = UartRx_InSemaphore_GetHandle();
     if (rx_sem_handle == NULL)
     {
         vTaskDelete(NULL);

@@ -8,6 +8,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "maintenance_out_queue.h"
 #include <stddef.h>
+#include "maintenance_def.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -18,6 +19,7 @@
 /* Private constants ---------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
+static QueueHandle_t maintenance_out_queue_handle = NULL;
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -31,9 +33,23 @@
  */
 bool Maintenance_OutQueue_Init(void)
 {
-    /* TODO: Guard double init, call xQueueCreate(MAINTENANCE_WORK_QUEUE_LEN, sizeof(CityEvent_Packet_t))
-     *       + configASSERT. */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    maintenance_out_queue_handle = xQueueCreate(MAINTENANCE_WORK_QUEUE_LEN, sizeof(CityEvent_Packet_t));
+    configASSERT(maintenance_out_queue_handle != NULL);
+
+    if (maintenance_out_queue_handle == NULL)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**
@@ -42,6 +58,5 @@ bool Maintenance_OutQueue_Init(void)
  */
 QueueHandle_t Maintenance_OutQueue_GetHandle(void)
 {
-    /* TODO: Return static maintenance_out_queue_handle. */
-    return NULL;
+    return maintenance_out_queue_handle;
 }

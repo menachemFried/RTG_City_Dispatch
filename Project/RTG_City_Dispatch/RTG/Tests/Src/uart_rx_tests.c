@@ -172,7 +172,7 @@ static bool WaitForUartTxIdle(uint32_t timeout_ms)
  */
 static void WaitForCmdQueueDrain(uint32_t timeout_ms)
 {
-    QueueHandle_t cmd_queue_handle = UartRx_Queue_GetHandle();
+    QueueHandle_t cmd_queue_handle = UartRx_OutQueue_GetHandle();
     if (cmd_queue_handle == NULL)
     {
         return;
@@ -198,7 +198,7 @@ static bool CaptureTxBegin(void)
 {
     (void)WaitForUartTxIdle(500U);
 
-    s_captured_tx_queue_handle = UartTx_Queue_GetHandle();
+    s_captured_tx_queue_handle = UartTx_InQueue_GetHandle();
     s_captured_tx_task  = xTaskGetHandle(UART_TX_TASK_NAME);
 
     s_capture_len = 0U;
@@ -318,9 +318,9 @@ static bool Test_1_Init(void)
 
 static bool Test_2_SemaphoreInit(void)
 {
-    PrintRawBlocking("[TEST 2] UartRx_Semaphore_Init() & GetHandle() ... ");
+    PrintRawBlocking("[TEST 2] UartRx_InSemaphore_Init() & GetHandle() ... ");
 
-    SemaphoreHandle_t rx_sem_handle = UartRx_Semaphore_GetHandle();
+    SemaphoreHandle_t rx_sem_handle = UartRx_InSemaphore_GetHandle();
     if (rx_sem_handle == NULL)
     {
         PrintRawBlocking("FAIL (NULL semaphore handle)\r\n");
@@ -334,9 +334,9 @@ static bool Test_2_SemaphoreInit(void)
         return false;
     }
 
-    if (UartRx_Semaphore_Init() != false)
+    if (UartRx_InSemaphore_Init() != false)
     {
-        PrintRawBlocking("FAIL (Second UartRx_Semaphore_Init call was not rejected)\r\n");
+        PrintRawBlocking("FAIL (Second UartRx_InSemaphore_Init call was not rejected)\r\n");
         return false;
     }
 
@@ -346,9 +346,9 @@ static bool Test_2_SemaphoreInit(void)
 
 static bool Test_3_QueueInit(void)
 {
-    PrintRawBlocking("[TEST 3] UartRx_Queue_Init() & GetHandle() ... ");
+    PrintRawBlocking("[TEST 3] UartRx_OutQueue_Init() & GetHandle() ... ");
 
-    QueueHandle_t cmd_queue_handle = UartRx_Queue_GetHandle();
+    QueueHandle_t cmd_queue_handle = UartRx_OutQueue_GetHandle();
     if (cmd_queue_handle == NULL)
     {
         PrintRawBlocking("FAIL (NULL command queue handle)\r\n");
@@ -372,9 +372,9 @@ static bool Test_3_QueueInit(void)
         return false;
     }
 
-    if (UartRx_Queue_Init() != false)
+    if (UartRx_OutQueue_Init() != false)
     {
-        PrintRawBlocking("FAIL (Second UartRx_Queue_Init call was not rejected)\r\n");
+        PrintRawBlocking("FAIL (Second UartRx_OutQueue_Init call was not rejected)\r\n");
         return false;
     }
 
@@ -557,7 +557,7 @@ static bool Test_7_RxEventCallback(void)
 {
     PrintRawBlocking("[TEST 7] HAL_UARTEx_RxEventCallback() filtering & give ... ");
 
-    SemaphoreHandle_t rx_sem_handle = UartRx_Semaphore_GetHandle();
+    SemaphoreHandle_t rx_sem_handle = UartRx_InSemaphore_GetHandle();
     TaskHandle_t      rx_task = xTaskGetHandle(UART_RX_TASK_NAME);
 
     if (rx_sem_handle == NULL)
@@ -664,7 +664,7 @@ static bool Test_9_ProcessCharAndLineEditing(void)
 {
     PrintRawBlocking("[TEST 9] UartRx_ProcessChar() (no echo, BS/DEL, filter) ... ");
 
-    QueueHandle_t cmd_queue_handle = UartRx_Queue_GetHandle();
+    QueueHandle_t cmd_queue_handle = UartRx_OutQueue_GetHandle();
     TaskHandle_t  cmd_task         = xTaskGetHandle(UART_RX_CMD_TASK_NAME);
 
     if ((cmd_queue_handle == NULL) || (cmd_task == NULL))
@@ -762,7 +762,7 @@ static bool Test_11_MaxLenClampAndQueueFull(void)
 
     PrintRawBlocking("[TEST 11] Max message len clamp & non-blocking queue full ... ");
 
-    QueueHandle_t cmd_queue_handle = UartRx_Queue_GetHandle();
+    QueueHandle_t cmd_queue_handle = UartRx_OutQueue_GetHandle();
     TaskHandle_t  cmd_task  = xTaskGetHandle(UART_RX_CMD_TASK_NAME);
 
     if ((cmd_queue_handle == NULL) || (cmd_task == NULL))
@@ -843,7 +843,7 @@ static bool Test_12_DmaBufferLinearAndWrap(void)
 {
     PrintRawBlocking("[TEST 12] UartRx_Task DMA linear, idle & wrap ... ");
 
-    SemaphoreHandle_t rx_sem_handle = UartRx_Semaphore_GetHandle();
+    SemaphoreHandle_t rx_sem_handle = UartRx_InSemaphore_GetHandle();
     if ((huart3.hdmarx == NULL) || (rx_sem_handle == NULL))
     {
         PrintRawBlocking("FAIL (hdmarx or rx_sem is NULL)\r\n");
@@ -948,7 +948,7 @@ static bool Test_13_QueueWaitBudgetBurst(void)
 {
     PrintRawBlocking("[TEST 13] Shared queue-wait budget on multi-'\\n' burst ... ");
 
-    QueueHandle_t cmd_queue_handle = UartRx_Queue_GetHandle();
+    QueueHandle_t cmd_queue_handle = UartRx_OutQueue_GetHandle();
     TaskHandle_t  cmd_task  = xTaskGetHandle(UART_RX_CMD_TASK_NAME);
 
     if ((cmd_queue_handle == NULL) || (cmd_task == NULL) || (huart3.Init.BaudRate == 0U))

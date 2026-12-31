@@ -8,6 +8,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "maintenance_in_queues.h"
 #include <stddef.h>
+#include "maintenance_def.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -18,6 +19,7 @@
 /* Private constants ---------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
+static QueueHandle_t maintenance_in_queue_handles[CITY_EVENT_SEV_COUNT] = {NULL};
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -31,10 +33,32 @@
  */
 bool Maintenance_InQueues_Init(void)
 {
-    /* TODO: Guard double init, loop CITY_EVENT_SEV_COUNT times calling
-     *       xQueueCreate(queue_lens[i], sizeof(CityEvent_Packet_t)) + configASSERT
-     *       with { MAINTENANCE_CRIT_QUEUE_LEN, MAINTENANCE_WARN_QUEUE_LEN, MAINTENANCE_NOTICE_QUEUE_LEN }. */
-    return false;
+    static bool initialized = false;
+    static const UBaseType_t queue_lens[CITY_EVENT_SEV_COUNT] =
+    {
+        MAINTENANCE_CRIT_QUEUE_LEN,
+        MAINTENANCE_WARN_QUEUE_LEN,
+        MAINTENANCE_NOTICE_QUEUE_LEN
+    };
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    for (uint32_t i = 0U; i < CITY_EVENT_SEV_COUNT; i++)
+    {
+        maintenance_in_queue_handles[i] = xQueueCreate(queue_lens[i], sizeof(CityEvent_Packet_t));
+        configASSERT(maintenance_in_queue_handles[i] != NULL);
+
+        if (maintenance_in_queue_handles[i] == NULL)
+        {
+            return false;
+        }
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**
@@ -44,7 +68,10 @@ bool Maintenance_InQueues_Init(void)
  */
 QueueHandle_t Maintenance_InQueue_GetHandle(CityEvent_Severity_t severity)
 {
-    /* TODO: Bounds-check severity (1..3) and return handle[severity - 1U]. */
-    (void)severity;
-    return NULL;
+    if ((severity < CITY_EVENT_SEV_CRITICAL) || (severity > CITY_EVENT_SEV_NOTICE))
+    {
+        return NULL;
+    }
+
+    return maintenance_in_queue_handles[(uint32_t)severity - 1U];
 }

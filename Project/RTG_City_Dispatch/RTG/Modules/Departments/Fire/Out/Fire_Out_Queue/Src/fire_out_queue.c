@@ -8,6 +8,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "fire_out_queue.h"
 #include <stddef.h>
+#include "fire_def.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -18,6 +19,7 @@
 /* Private constants ---------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
+static QueueHandle_t fire_out_queue_handle = NULL;
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -31,9 +33,23 @@
  */
 bool Fire_OutQueue_Init(void)
 {
-    /* TODO: Guard double init, call xQueueCreate(FIRE_WORK_QUEUE_LEN, sizeof(CityEvent_Packet_t))
-     *       + configASSERT. */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    fire_out_queue_handle = xQueueCreate(FIRE_WORK_QUEUE_LEN, sizeof(CityEvent_Packet_t));
+    configASSERT(fire_out_queue_handle != NULL);
+
+    if (fire_out_queue_handle == NULL)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**
@@ -42,6 +58,5 @@ bool Fire_OutQueue_Init(void)
  */
 QueueHandle_t Fire_OutQueue_GetHandle(void)
 {
-    /* TODO: Return static fire_out_queue_handle. */
-    return NULL;
+    return fire_out_queue_handle;
 }

@@ -7,6 +7,11 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "ambulance.h"
+#include "ambulance_in_semaphores.h"
+#include "ambulance_in_queues.h"
+#include "ambulance_out_queue.h"
+#include "ambulance_dep_task.h"
+#include "ambulance_workers_tasks.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -34,8 +39,40 @@
  */
 bool Ambulance_Init(void)
 {
-    /* TODO: Guard double init (static bool initialized) and call each sub-init in order. */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    if (Ambulance_InSemaphores_Init() == false)
+    {
+        return false;
+    }
+
+    if (Ambulance_InQueues_Init() == false)
+    {
+        return false;
+    }
+
+    if (Ambulance_OutQueue_Init() == false)
+    {
+        return false;
+    }
+
+    if (Ambulance_DepTask_Init() == false)
+    {
+        return false;
+    }
+
+    if (Ambulance_WorkersTasks_Init() == false)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**

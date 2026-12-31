@@ -7,6 +7,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "heartbeat.h"
+#include "heartbeat_task.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -29,6 +30,18 @@
  */
 bool Heartbeat_Init(void)
 {
-    /* TODO: Guard double init and call Heartbeat_Task_Init(). */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    if (Heartbeat_Task_Init() == false)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }

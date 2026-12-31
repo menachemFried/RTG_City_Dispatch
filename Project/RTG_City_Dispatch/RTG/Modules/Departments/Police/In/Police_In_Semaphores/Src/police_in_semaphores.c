@@ -19,6 +19,8 @@
 /* Private constants ---------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
+static SemaphoreHandle_t police_in_events_sem_handle  = NULL;
+static SemaphoreHandle_t police_in_workers_sem_handle = NULL;
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -35,12 +37,31 @@
  */
 bool Police_InSemaphores_Init(void)
 {
-    /* TODO: Guard double init:
-     * 1. Create events sem: xSemaphoreCreateCounting(POLICE_EVENTS_SEM_MAX_COUNT, 0U) + configASSERT.
-     * 2. Create workers sem: xSemaphoreCreateCounting(POLICE_WORKERS_SEM_MAX_COUNT, POLICE_WORKER_COUNT) + configASSERT.
-     * 3. Mark initialized = true only if both allocations succeeded, and return true.
-     */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    police_in_events_sem_handle = xSemaphoreCreateCounting(POLICE_EVENTS_SEM_MAX_COUNT, 0U);
+    configASSERT(police_in_events_sem_handle != NULL);
+
+    if (police_in_events_sem_handle == NULL)
+    {
+        return false;
+    }
+
+    police_in_workers_sem_handle = xSemaphoreCreateCounting(POLICE_WORKERS_SEM_MAX_COUNT, POLICE_WORKER_COUNT);
+    configASSERT(police_in_workers_sem_handle != NULL);
+
+    if (police_in_workers_sem_handle == NULL)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**
@@ -49,8 +70,7 @@ bool Police_InSemaphores_Init(void)
  */
 SemaphoreHandle_t Police_InSemaphore_GetEventsHandle(void)
 {
-    /* TODO: Return static police_in_events_sem_handle. */
-    return NULL;
+    return police_in_events_sem_handle;
 }
 
 /**
@@ -59,6 +79,5 @@ SemaphoreHandle_t Police_InSemaphore_GetEventsHandle(void)
  */
 SemaphoreHandle_t Police_InSemaphore_GetWorkersHandle(void)
 {
-    /* TODO: Return static police_in_workers_sem_handle. */
-    return NULL;
+    return police_in_workers_sem_handle;
 }

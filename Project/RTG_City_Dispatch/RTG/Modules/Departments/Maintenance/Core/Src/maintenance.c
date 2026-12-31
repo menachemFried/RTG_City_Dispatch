@@ -7,6 +7,11 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "maintenance.h"
+#include "maintenance_in_semaphores.h"
+#include "maintenance_in_queues.h"
+#include "maintenance_out_queue.h"
+#include "maintenance_dep_task.h"
+#include "maintenance_workers_tasks.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -34,8 +39,40 @@
  */
 bool Maintenance_Init(void)
 {
-    /* TODO: Guard double init (static bool initialized) and call each sub-init in order. */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    if (Maintenance_InSemaphores_Init() == false)
+    {
+        return false;
+    }
+
+    if (Maintenance_InQueues_Init() == false)
+    {
+        return false;
+    }
+
+    if (Maintenance_OutQueue_Init() == false)
+    {
+        return false;
+    }
+
+    if (Maintenance_DepTask_Init() == false)
+    {
+        return false;
+    }
+
+    if (Maintenance_WorkersTasks_Init() == false)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**

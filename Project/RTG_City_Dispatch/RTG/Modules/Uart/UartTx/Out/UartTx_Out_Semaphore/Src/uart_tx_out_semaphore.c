@@ -1,13 +1,13 @@
 /**
  ******************************************************************************
- * @file           : uart_tx_semaphore.c
+ * @file           : uart_tx_out_semaphore.c
  * @brief          : Source file for UART TX semaphores management.
  ******************************************************************************
  */
 
 /* Includes ------------------------------------------------------------------*/
 #include <stddef.h>
-#include "uart_tx_semaphore.h"
+#include "uart_tx_out_semaphore.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -35,7 +35,7 @@ static SemaphoreHandle_t uart_tx_sem = NULL;
  *         empty (taken) state so the first xSemaphoreTake() blocks until ISR.
  * @retval true if allocated successfully, false otherwise.
  */
-bool UartTx_Semaphore_Init(void)
+bool UartTx_OutSemaphore_Init(void)
 {
 	static bool initialized = false;
 
@@ -60,7 +60,7 @@ bool UartTx_Semaphore_Init(void)
  * @brief  Returns the DMA TX completion binary semaphore handle.
  * @retval SemaphoreHandle_t instance.
  */
-SemaphoreHandle_t UartTx_Semaphore_GetHandle(void)
+SemaphoreHandle_t UartTx_OutSemaphore_GetHandle(void)
 {
     return uart_tx_sem;
 }

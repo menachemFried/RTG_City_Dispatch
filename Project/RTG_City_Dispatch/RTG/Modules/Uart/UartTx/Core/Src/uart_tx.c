@@ -68,7 +68,7 @@
 #include "queue.h"
 #include "lwrb.h"
 #include "uart_tx_in_queue.h"
-#include "uart_tx_semaphore.h"
+#include "uart_tx_out_semaphore.h"
 #include "uart_tx_task.h"
 
 
@@ -114,13 +114,13 @@ bool UartTx_Init(void)
     }
 
     /* Create the FreeRTOS command queue that buffers incoming print requests */
-    if (UartTx_Queue_Init() == false)
+    if (UartTx_InQueue_Init() == false)
     {
         return false;
     }
 
     /* Create the binary semaphore signaled by DMA TX complete ISR */
-    if (UartTx_Semaphore_Init() == false)
+    if (UartTx_OutSemaphore_Init() == false)
     {
         return false;
     }
@@ -145,7 +145,7 @@ bool UartTx_Init(void)
  */
 bool UartTx_Printf(const char *format, ...)
 {
-    QueueHandle_t tx_queue_handle = UartTx_Queue_GetHandle();
+    QueueHandle_t tx_queue_handle = UartTx_InQueue_GetHandle();
     if ((format == NULL) || (tx_queue_handle == NULL))
     {
         return false;
@@ -182,7 +182,7 @@ bool UartTx_Printf(const char *format, ...)
  */
 bool UartTx_Send(const char *data, uint16_t len)
 {
-    QueueHandle_t tx_queue_handle = UartTx_Queue_GetHandle();
+    QueueHandle_t tx_queue_handle = UartTx_InQueue_GetHandle();
 
     /* Validate input parameters and queue initialization state */
     if ((data == NULL) || (tx_queue_handle == NULL) || (len == 0U) || (len > UART_TX_MAX_MSG_LEN))

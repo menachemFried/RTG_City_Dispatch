@@ -82,7 +82,7 @@ void UartRx_ProcessCmdTask(void *argument)
     BaseType_t xReturn = pdTRUE;
 
     /* Validate required handles once at task startup */
-    QueueHandle_t cmd_queue_handle = UartRx_Queue_GetHandle();
+    QueueHandle_t cmd_queue_handle = UartRx_OutQueue_GetHandle();
     char *cli_out_buff = FreeRTOS_CLIGetOutputBuffer();
 
     if ((cmd_queue_handle == NULL) || (cli_out_buff == NULL))

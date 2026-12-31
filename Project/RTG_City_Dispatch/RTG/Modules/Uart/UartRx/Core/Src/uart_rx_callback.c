@@ -47,7 +47,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
         return;
     }
 
-    SemaphoreHandle_t rx_sem_handle = UartRx_Semaphore_GetHandle();
+    SemaphoreHandle_t rx_sem_handle = UartRx_InSemaphore_GetHandle();
     if (rx_sem_handle == NULL)
     {
         return;

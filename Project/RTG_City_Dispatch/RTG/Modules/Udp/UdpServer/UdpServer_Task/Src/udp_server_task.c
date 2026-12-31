@@ -7,6 +7,11 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "udp_server_task.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "lwip.h"
+#include "rtg_main.h"
+#include "udp_server_def.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -29,8 +34,30 @@
  */
 bool UdpServer_Task_Init(void)
 {
-    /* TODO: Guard double init and call xTaskCreate(UdpServer_Task, ...). */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    BaseType_t task_created = xTaskCreate(
+        UdpServer_Task,
+        UDP_SERVER_TASK_NAME,
+        UDP_SERVER_TASK_STACK_WORDS,
+        NULL,
+        UDP_SERVER_TASK_PRIORITY,
+        NULL);
+
+    configASSERT(task_created == pdPASS);
+
+    if (task_created != pdPASS)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**
@@ -42,14 +69,22 @@ bool UdpServer_Task_Init(void)
  */
 void UdpServer_Task(void *argument)
 {
+    (void)argument;
+
+    /* Initialize LwIP in task context so TIM6 / HAL_Delay() run with BASEPRI unmasked */
+    MX_LWIP_Init();
+
+    RTG_PRINTF("FreeRTOS heap free (after LwIP): %u B (min ever: %u B)\r\n",
+               (unsigned int)xPortGetFreeHeapSize(),
+               (unsigned int)xPortGetMinimumEverFreeHeapSize());
+
     /* TODO:
-     * 1. Call MX_LWIP_Init() once inside task context.
      * 2. Bind NETCONN_UDP socket on IP_ADDR_ANY, UDP_SERVER_PORT (7).
      * 3. Loop on netconn_recv(): validate packet, update stats, submit to
      *    Dispatcher_SubmitEvent(), and always netbuf_delete(buf).
      */
-    (void)argument;
-    for (;;)
+    while (1)
     {
+        vTaskDelay(pdMS_TO_TICKS(10U));
     }
 }

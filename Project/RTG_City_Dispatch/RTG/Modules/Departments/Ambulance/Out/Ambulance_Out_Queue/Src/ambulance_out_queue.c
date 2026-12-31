@@ -8,6 +8,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "ambulance_out_queue.h"
 #include <stddef.h>
+#include "ambulance_def.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -18,6 +19,7 @@
 /* Private constants ---------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
+static QueueHandle_t ambulance_out_queue_handle = NULL;
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -31,9 +33,23 @@
  */
 bool Ambulance_OutQueue_Init(void)
 {
-    /* TODO: Guard double init, call xQueueCreate(AMBULANCE_WORK_QUEUE_LEN, sizeof(CityEvent_Packet_t))
-     *       + configASSERT. */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    ambulance_out_queue_handle = xQueueCreate(AMBULANCE_WORK_QUEUE_LEN, sizeof(CityEvent_Packet_t));
+    configASSERT(ambulance_out_queue_handle != NULL);
+
+    if (ambulance_out_queue_handle == NULL)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**
@@ -42,6 +58,5 @@ bool Ambulance_OutQueue_Init(void)
  */
 QueueHandle_t Ambulance_OutQueue_GetHandle(void)
 {
-    /* TODO: Return static ambulance_out_queue_handle. */
-    return NULL;
+    return ambulance_out_queue_handle;
 }

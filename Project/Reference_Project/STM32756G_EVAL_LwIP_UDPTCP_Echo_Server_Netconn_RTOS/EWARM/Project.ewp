@@ -17,15 +17,15 @@
         <debug>1</debug>
         <option>
           <name>ExePath</name>
-          <state>STM327x6G_EVAL\Exe</state>
+          <state>STM327x6G_EVAL/Exe</state>
         </option>
         <option>
           <name>ObjPath</name>
-          <state>STM327x6G_EVAL\Obj</state>
+          <state>STM327x6G_EVAL/Obj</state>
         </option>
         <option>
           <name>ListPath</name>
-          <state>STM327x6G_EVAL\List</state>
+          <state>STM327x6G_EVAL/List</state>
         </option>
         <option>
           <name>GEndianMode</name>
@@ -123,7 +123,7 @@
         </option>
         <option>
           <name>RTConfigPath2</name>
-          <state>$TOOLKIT_DIR$\INC\c\DLib_Config_Full.h</state>
+          <state>$TOOLKIT_DIR$/INC/c/DLib_Config_Full.h</state>
         </option>
         <option>
           <name>GBECoreSlave</name>
@@ -317,21 +317,21 @@
         </option>
         <option>
           <name>CCIncludePath2</name>
-          <state>$PROJ_DIR$\..\Inc</state>
-          <state>$PROJ_DIR$\..\Src</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Drivers\CMSIS\Device\ST\STM32F7xx\Include</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Inc</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\STM32756G_EVAL</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\Components\Common</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\Components</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\include</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\system</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\portable\IAR\ARM_CM7\r0p1</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\include</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Utilities</state>
-          <state>$PROJ_DIR$\..\..\..\..\..\..\Utilities\Log</state>
+          <state>$PROJ_DIR$/../Inc</state>
+          <state>$PROJ_DIR$/../Src</state>
+          <state>$PROJ_DIR$/../Drivers/CMSIS/Device/ST/STM32F7xx/Include</state>
+          <state>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Inc</state>
+          <state>$PROJ_DIR$/../Drivers/BSP/STM32756G_EVAL</state>
+          <state>$PROJ_DIR$/../Drivers/BSP/Components/Common</state>
+          <state>$PROJ_DIR$/../Drivers/BSP/Components</state>
+          <state>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/include</state>
+          <state>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/system</state>
+          <state>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source</state>
+          <state>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/portable/IAR/ARM_CM7/r0p1</state>
+          <state>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS</state>
+          <state>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/include</state>
+          <state>$PROJ_DIR$/../Utilities</state>
+          <state>$PROJ_DIR$/../Utilities/Log</state>
         </option>
         <option>
           <name>CCStdIncCheck</name>
@@ -589,7 +589,7 @@
         </option>
         <option>
           <name>AUserIncludes</name>
-          <state>$PROJ_DIR$\..\Inc</state>
+          <state>$PROJ_DIR$/../Inc</state>
         </option>
         <option>
           <name>AExtraOptionsCheckV2</name>
@@ -742,7 +742,7 @@
         </option>
         <option>
           <name>IlinkIcfFile</name>
-          <state>$PROJ_DIR$\stm32f756xx_flash.icf</state>
+          <state>$PROJ_DIR$/stm32f756xx_flash.icf</state>
         </option>
         <option>
           <name>IlinkIcfFileSlave</name>
@@ -979,44 +979,44 @@
     <group>
       <name>EWARM</name>
       <file>
-        <name>$PROJ_DIR$\startup_stm32f756xx.s</name>
+        <name>$PROJ_DIR$/startup_stm32f756xx.s</name>
       </file>
     </group>
     <group>
       <name>User</name>
       <file>
-        <name>$PROJ_DIR$\..\Src\app_ethernet.c</name>
+        <name>$PROJ_DIR$/../Src/app_ethernet.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\Src\ethernetif.c</name>
+        <name>$PROJ_DIR$/../Src/ethernetif.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\Src\main.c</name>
+        <name>$PROJ_DIR$/../Src/main.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\Src\stm32f7xx_hal_timebase_tim.c</name>
+        <name>$PROJ_DIR$/../Src/stm32f7xx_hal_timebase_tim.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\Src\stm32f7xx_it.c</name>
+        <name>$PROJ_DIR$/../Src/stm32f7xx_it.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\Src\tcpecho.c</name>
+        <name>$PROJ_DIR$/../Src/tcpecho.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\Src\udpecho.c</name>
+        <name>$PROJ_DIR$/../Src/udpecho.c</name>
       </file>
     </group>
     <group>
       <name>Utilities</name>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Utilities\Log\lcd_log.c</name>
+        <name>$PROJ_DIR$/../Utilities/Log/lcd_log.c</name>
       </file>
     </group>
   </group>
   <group>
     <name>Doc</name>
     <file>
-      <name>$PROJ_DIR$\..\readme.txt</name>
+      <name>$PROJ_DIR$/../readme.txt</name>
     </file>
   </group>
   <group>
@@ -1026,104 +1026,104 @@
       <group>
         <name>Components</name>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\Components\mfxstm32l152\mfxstm32l152.c</name>
+          <name>$PROJ_DIR$/../Drivers/BSP/Components/mfxstm32l152/mfxstm32l152.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\Components\stmpe811\stmpe811.c</name>
+          <name>$PROJ_DIR$/../Drivers/BSP/Components/stmpe811/stmpe811.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\Components\dp83848\dp83848.c</name>
+          <name>$PROJ_DIR$/../Drivers/BSP/Components/dp83848/dp83848.c</name>
         </file>
       </group>
       <group>
         <name>STM32756G_EVAL</name>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\STM32756G_EVAL\stm32756g_eval.c</name>
+          <name>$PROJ_DIR$/../Drivers/BSP/STM32756G_EVAL/stm32756g_eval.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\STM32756G_EVAL\stm32756g_eval_io.c</name>
+          <name>$PROJ_DIR$/../Drivers/BSP/STM32756G_EVAL/stm32756g_eval_io.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\STM32756G_EVAL\stm32756g_eval_lcd.c</name>
+          <name>$PROJ_DIR$/../Drivers/BSP/STM32756G_EVAL/stm32756g_eval_lcd.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\STM32756G_EVAL\stm32756g_eval_sdram.c</name>
+          <name>$PROJ_DIR$/../Drivers/BSP/STM32756G_EVAL/stm32756g_eval_sdram.c</name>
         </file>
       </group>
     </group>
     <group>
       <name>CMSIS</name>
       <file>
-        <name>$PROJ_DIR$\..\Src\system_stm32f7xx.c</name>
+        <name>$PROJ_DIR$/../Src/system_stm32f7xx.c</name>
       </file>
     </group>
     <group>
       <name>STM32F7xx_HAL_Driver</name>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_adc.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_adc.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_adc_ex.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_adc_ex.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_cortex.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_cortex.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_dma.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_dma.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_dma2d.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_dma2d.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_eth.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_eth.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_flash.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_flash.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_flash_ex.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_flash_ex.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_gpio.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_gpio.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_i2c.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_i2c.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_i2c_ex.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_i2c_ex.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_ltdc.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_ltdc.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_pwr.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_pwr.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_pwr_ex.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_pwr_ex.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_rcc.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rcc.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_rcc_ex.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_rcc_ex.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_sdram.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_sdram.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_tim.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_tim.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_tim_ex.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_tim_ex.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_hal_uart.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_uart.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Src\stm32f7xx_ll_fmc.c</name>
+        <name>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_ll_fmc.c</name>
       </file>
     </group>
   </group>
@@ -1134,32 +1134,32 @@
       <group>
         <name>portable</name>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS\cmsis_os.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\portable\IAR\ARM_CM7\r0p1\port.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/portable/IAR/ARM_CM7/r0p1/port.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\portable\IAR\ARM_CM7\r0p1\portasm.s</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/portable/IAR/ARM_CM7/r0p1/portasm.s</name>
         </file>
       </group>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\croutine.c</name>
+        <name>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/croutine.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\list.c</name>
+        <name>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/list.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\queue.c</name>
+        <name>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/queue.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\tasks.c</name>
+        <name>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/tasks.c</name>
       </file>
       <file>
-        <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\timers.c</name>
+        <name>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/timers.c</name>
       </file>
     </group>
     <group>
@@ -1167,28 +1167,28 @@
       <group>
         <name>Api</name>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\api\api_lib.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/api/api_lib.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\api\api_msg.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/api/api_msg.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\api\err.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/api/err.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\api\netbuf.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/api/netbuf.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\api\netdb.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/api/netdb.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\api\netifapi.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/api/netifapi.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\api\sockets.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/api/sockets.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\api\tcpip.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/api/tcpip.c</name>
         </file>
       </group>
       <group>
@@ -1196,10 +1196,10 @@
         <group>
           <name>http</name>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\apps\http\fs.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/apps/http/fs.c</name>
           </file>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\apps\http\httpd.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/apps/http/httpd.c</name>
           </file>
         </group>
       </group>
@@ -1208,89 +1208,89 @@
         <group>
           <name>IPv4</name>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\ipv4\autoip.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/ipv4/autoip.c</name>
           </file>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\ipv4\dhcp.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/ipv4/dhcp.c</name>
           </file>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\ipv4\etharp.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/ipv4/etharp.c</name>
           </file>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\ipv4\icmp.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/ipv4/icmp.c</name>
           </file>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\ipv4\igmp.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/ipv4/igmp.c</name>
           </file>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\ipv4\ip4.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/ipv4/ip4.c</name>
           </file>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\ipv4\ip4_addr.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_addr.c</name>
           </file>
           <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\ipv4\ip4_frag.c</name>
+            <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/ipv4/ip4_frag.c</name>
           </file>
         </group>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\def.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/def.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\dns.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/dns.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\inet_chksum.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/inet_chksum.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\init.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/init.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\ip.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/ip.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\mem.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/mem.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\memp.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/memp.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\netif.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/netif.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\pbuf.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/pbuf.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\raw.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/raw.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\stats.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/stats.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\sys.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/sys.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\tcp.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/tcp.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\tcp_in.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/tcp_in.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\tcp_out.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/tcp_out.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\timeouts.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/timeouts.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\core\udp.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/core/udp.c</name>
         </file>
       </group>
       <group>
         <name>Netif</name>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\netif\ethernet.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/netif/ethernet.c</name>
         </file>
         <file>
-          <name>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\system\OS\sys_arch.c</name>
+          <name>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/system/OS/sys_arch.c</name>
           <configuration>
             <name>STM327x6G_EVAL</name>
             <settings>
@@ -1437,19 +1437,19 @@
                 </option>
                 <option>
                   <name>CCIncludePath2</name>
-                  <state>$PROJ_DIR$\..\Inc</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Drivers\CMSIS\Device\ST\STM32F7xx\Include</state>
+                  <state>$PROJ_DIR$/../Inc</state>
+                  <state>$PROJ_DIR$/../Drivers/CMSIS/Device/ST/STM32F7xx/Include</state>
                   
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Drivers\STM32F7xx_HAL_Driver\Inc</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\STM32756G_EVAL</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Drivers\BSP\Components</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\src\include\</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\LwIP\system</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\portable\IAR\ARM_CM4F</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Middlewares\Third_Party\FreeRTOS\Source\include</state>
-                  <state>$PROJ_DIR$\..\..\..\..\..\..\Utilities</state>
+                  <state>$PROJ_DIR$/../Drivers/STM32F7xx_HAL_Driver/Inc</state>
+                  <state>$PROJ_DIR$/../Drivers/BSP/STM32756G_EVAL</state>
+                  <state>$PROJ_DIR$/../Drivers/BSP/Components</state>
+                  <state>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/src/include/</state>
+                  <state>$PROJ_DIR$/../Middlewares/Third_Party/LwIP/system</state>
+                  <state>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source</state>
+                  <state>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/portable/IAR/ARM_CM4F</state>
+                  <state>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS</state>
+                  <state>$PROJ_DIR$/../Middlewares/Third_Party/FreeRTOS/Source/include</state>
+                  <state>$PROJ_DIR$/../Utilities</state>
                 </option>
                 <option>
                   <name>CCStdIncCheck</name>

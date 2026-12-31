@@ -35,7 +35,7 @@ static QueueHandle_t uart_rx_cmd_queue_handle = NULL;
  *         passed by copy.
  * @retval true if allocated successfully, false on heap exhaustion or re-init.
  */
-bool UartRx_Queue_Init(void)
+bool UartRx_OutQueue_Init(void)
 {
 
     static bool initialized = false;
@@ -62,7 +62,7 @@ bool UartRx_Queue_Init(void)
  * @brief  Returns the CLI command queue handle to producer and consumer tasks.
  * @retval QueueHandle_t instance, or NULL if uninitialized.
  */
-QueueHandle_t UartRx_Queue_GetHandle(void)
+QueueHandle_t UartRx_OutQueue_GetHandle(void)
 {
     /* Return the CLI command queue handle */
     return uart_rx_cmd_queue_handle;

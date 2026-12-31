@@ -19,6 +19,8 @@
 /* Private constants ---------------------------------------------------------*/
 
 /* Private variables ---------------------------------------------------------*/
+static SemaphoreHandle_t maintenance_in_events_sem_handle  = NULL;
+static SemaphoreHandle_t maintenance_in_workers_sem_handle = NULL;
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -35,12 +37,31 @@
  */
 bool Maintenance_InSemaphores_Init(void)
 {
-    /* TODO: Guard double init:
-     * 1. Create events sem: xSemaphoreCreateCounting(MAINTENANCE_EVENTS_SEM_MAX_COUNT, 0U) + configASSERT.
-     * 2. Create workers sem: xSemaphoreCreateCounting(MAINTENANCE_WORKERS_SEM_MAX_COUNT, MAINTENANCE_WORKER_COUNT) + configASSERT.
-     * 3. Mark initialized = true only if both allocations succeeded, and return true.
-     */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    maintenance_in_events_sem_handle = xSemaphoreCreateCounting(MAINTENANCE_EVENTS_SEM_MAX_COUNT, 0U);
+    configASSERT(maintenance_in_events_sem_handle != NULL);
+
+    if (maintenance_in_events_sem_handle == NULL)
+    {
+        return false;
+    }
+
+    maintenance_in_workers_sem_handle = xSemaphoreCreateCounting(MAINTENANCE_WORKERS_SEM_MAX_COUNT, MAINTENANCE_WORKER_COUNT);
+    configASSERT(maintenance_in_workers_sem_handle != NULL);
+
+    if (maintenance_in_workers_sem_handle == NULL)
+    {
+        return false;
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**
@@ -49,8 +70,7 @@ bool Maintenance_InSemaphores_Init(void)
  */
 SemaphoreHandle_t Maintenance_InSemaphore_GetEventsHandle(void)
 {
-    /* TODO: Return static maintenance_in_events_sem_handle. */
-    return NULL;
+    return maintenance_in_events_sem_handle;
 }
 
 /**
@@ -59,6 +79,5 @@ SemaphoreHandle_t Maintenance_InSemaphore_GetEventsHandle(void)
  */
 SemaphoreHandle_t Maintenance_InSemaphore_GetWorkersHandle(void)
 {
-    /* TODO: Return static maintenance_in_workers_sem_handle. */
-    return NULL;
+    return maintenance_in_workers_sem_handle;
 }

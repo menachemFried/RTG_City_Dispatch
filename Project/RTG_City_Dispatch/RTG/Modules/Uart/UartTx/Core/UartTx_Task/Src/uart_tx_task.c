@@ -22,7 +22,7 @@
 #include "uart_tx_def.h"
 #include "uart_tx.h"
 #include "uart_tx_in_queue.h"
-#include "uart_tx_semaphore.h"
+#include "uart_tx_out_semaphore.h"
 
 
 /* External variables --------------------------------------------------------*/
@@ -90,8 +90,8 @@ void UartTx_Task(void *argument)
     (void)argument;
 
     /* Validate required handles once at task startup */
-    QueueHandle_t     tx_queue_handle = UartTx_Queue_GetHandle();
-    SemaphoreHandle_t tx_sem_handle   = UartTx_Semaphore_GetHandle();
+    QueueHandle_t     tx_queue_handle = UartTx_InQueue_GetHandle();
+    SemaphoreHandle_t tx_sem_handle   = UartTx_OutSemaphore_GetHandle();
     lwrb_t           *tx_lwrb_handle  = UartTx_Lwrb_GetHandle();
 
     if ((tx_queue_handle == NULL) || (tx_sem_handle == NULL) || (tx_lwrb_handle == NULL))

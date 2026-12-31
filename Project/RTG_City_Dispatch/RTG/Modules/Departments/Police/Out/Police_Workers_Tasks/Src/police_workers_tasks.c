@@ -7,6 +7,11 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "police_workers_tasks.h"
+#include <stdint.h>
+#include <stdio.h>
+#include "FreeRTOS.h"
+#include "task.h"
+#include "police_def.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -30,8 +35,37 @@
  */
 bool Police_WorkersTasks_Init(void)
 {
-    /* TODO: Guard double init and create 3 Police_OfficerTask tasks passing (i + 1U) as ID. */
-    return false;
+    static bool initialized = false;
+
+    if (initialized != false)
+    {
+        return false;
+    }
+
+    for (uint32_t i = 0U; i < POLICE_WORKER_COUNT; i++)
+    {
+        char task_name[configMAX_TASK_NAME_LEN];
+        (void)snprintf(task_name, sizeof(task_name), "%s %u",
+                       POLICE_WORKER_NAME_PREFIX, (unsigned int)(i + 1U));
+
+        BaseType_t task_created = xTaskCreate(
+            Police_OfficerTask,
+            task_name,
+            POLICE_WORKER_STACK_WORDS,
+            (void *)(uintptr_t)(i + 1U),
+            POLICE_WORKER_PRIORITY,
+            NULL);
+
+        configASSERT(task_created == pdPASS);
+
+        if (task_created != pdPASS)
+        {
+            return false;
+        }
+    }
+
+    initialized = true;
+    return initialized;
 }
 
 /**
@@ -52,7 +86,8 @@ void Police_OfficerTask(void *argument)
      *    busy-wait POLICE_WORK_BUSY_WAIT_MS (300 ms), and call xSemaphoreGive(in_workers_sem_handle).
      */
     (void)argument;
-    for (;;)
+    while (1)
     {
+        vTaskDelay(pdMS_TO_TICKS(10U));
     }
 }

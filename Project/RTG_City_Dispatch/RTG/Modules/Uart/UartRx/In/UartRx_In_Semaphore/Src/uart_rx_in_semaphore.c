@@ -36,7 +36,7 @@ static SemaphoreHandle_t uart_rx_sem = NULL;
  *         empty (taken) state so UartRx_Task blocks until the first RX event.
  * @retval true if allocated successfully, false on allocation failure or re-init.
  */
-bool UartRx_Semaphore_Init(void)
+bool UartRx_InSemaphore_Init(void)
 {
     static bool initialized = false;
 
@@ -61,7 +61,7 @@ bool UartRx_Semaphore_Init(void)
  * @brief  Returns the UART RX event binary semaphore handle.
  * @retval SemaphoreHandle_t instance, or NULL if not initialized.
  */
-SemaphoreHandle_t UartRx_Semaphore_GetHandle(void)
+SemaphoreHandle_t UartRx_InSemaphore_GetHandle(void)
 {
     return uart_rx_sem;
 }

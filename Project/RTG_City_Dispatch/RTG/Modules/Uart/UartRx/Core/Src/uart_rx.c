@@ -118,13 +118,13 @@ bool UartRx_Init(void)
     }
 
     /* 1. Create the binary semaphore signaled by USART3 RX event ISR */
-    if (UartRx_Semaphore_Init() == false)
+    if (UartRx_InSemaphore_Init() == false)
     {
         return false;
     }
 
     /* 2. Create the CLI command queue holding completed UartRx_QueueMsg_t lines */
-    if (UartRx_Queue_Init() == false)
+    if (UartRx_OutQueue_Init() == false)
     {
         return false;
     }
@@ -216,7 +216,7 @@ void UartRx_ProcessChar(uint8_t chr, TickType_t wait_deadline_tick)
 {
 	static UartRx_QueueMsg_t queue_cmd_msg = {UART_RX_CMD_COMMAND, 0x0};
 
-    QueueHandle_t rx_queue_handle = UartRx_Queue_GetHandle();
+    QueueHandle_t rx_queue_handle = UartRx_OutQueue_GetHandle();
 
     /* Validate input parameters and queue initialization state */
     if (rx_queue_handle == NULL)
