@@ -37,17 +37,19 @@ bool Ambulance_WorkersTasks_Init(void)
 /**
  * @brief  Worker loop shared by the 3 Ambulance worker instances.
  *         Blocks on Ambulance_OutQueue_GetHandle() when idle (requirement 9d);
- *         on event, prints department/worker/severity/address via RTG_PRINTF
- *         and simulates processing with a AMBULANCE_WORK_BUSY_WAIT_MS (300 ms) busy wait (9c).
+ *         on event, prints department/worker/severity/address via RTG_PRINTF,
+ *         simulates processing with a AMBULANCE_WORK_BUSY_WAIT_MS (300 ms) busy wait (9c),
+ *         and releases one token to Ambulance_InSemaphore_GetWorkersHandle().
  * @param  argument: 1-based worker ID cast from uintptr_t.
  */
 void Ambulance_UnitTask(void *argument)
 {
     /* TODO:
      * 1. Extract worker_id = (uint32_t)(uintptr_t)argument.
-     * 2. Validate out_queue_handle = Ambulance_OutQueue_GetHandle().
+     * 2. Validate out_queue_handle = Ambulance_OutQueue_GetHandle()
+     *    and in_workers_sem_handle = Ambulance_InSemaphore_GetWorkersHandle().
      * 3. In while(1): block on xQueueReceive(..., portMAX_DELAY), log via RTG_PRINTF(),
-     *    and busy-wait AMBULANCE_WORK_BUSY_WAIT_MS (300 ms).
+     *    busy-wait AMBULANCE_WORK_BUSY_WAIT_MS (300 ms), and call xSemaphoreGive(in_workers_sem_handle).
      */
     (void)argument;
     for (;;)

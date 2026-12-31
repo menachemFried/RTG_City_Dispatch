@@ -45,25 +45,25 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Core/Ambulance_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Out/Ambulance_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Out/Ambulance_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Core/Fire_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Out/Fire_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Out/Fire_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Core/Maintenance_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Out/Maintenance_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Out/Maintenance_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Core/Police_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Out/Police_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Out/Police_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Dispatcher_Task/Inc"/>
@@ -137,25 +137,25 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Core/Ambulance_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Out/Ambulance_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Out/Ambulance_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Core/Fire_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Out/Fire_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Out/Fire_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Core/Maintenance_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Out/Maintenance_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Out/Maintenance_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Core/Police_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Out/Police_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Out/Police_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Dispatcher_Task/Inc"/>
@@ -289,25 +289,25 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Core/Ambulance_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Out/Ambulance_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Out/Ambulance_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Core/Fire_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Out/Fire_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Out/Fire_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Core/Maintenance_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Out/Maintenance_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Out/Maintenance_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Core/Police_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Out/Police_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Out/Police_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Dispatcher_Task/Inc"/>
@@ -380,25 +380,25 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Core/Ambulance_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/In/Ambulance_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Out/Ambulance_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Ambulance/Out/Ambulance_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Core/Fire_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/In/Fire_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Out/Fire_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Fire/Out/Fire_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Core/Maintenance_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/In/Maintenance_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Out/Maintenance_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Maintenance/Out/Maintenance_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Core/Police_Dep_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Queues/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Semaphore/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/In/Police_In_Semaphores/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Out/Police_Out_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Departments/Police/Out/Police_Workers_Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Dispatcher_Task/Inc"/>

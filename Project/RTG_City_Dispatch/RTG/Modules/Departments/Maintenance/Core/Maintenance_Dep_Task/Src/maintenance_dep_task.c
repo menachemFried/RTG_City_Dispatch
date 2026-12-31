@@ -34,7 +34,9 @@ bool Maintenance_DepTask_Init(void)
 }
 
 /**
- * @brief  Blocks with 0% CPU on the Maintenance In counting semaphore. On each wakeup,
+ * @brief  Blocks with 0% CPU on the Maintenance In events semaphore and then on
+ *         the free-workers semaphore so events stay prioritized inside the 3
+ *         severity queues whenever all workers are busy. Once a worker is free,
  *         checks Critical -> Warning -> Notice queues in strict priority order
  *         (timeout 0) and forwards the popped event into Maintenance_OutQueue_GetHandle().
  * @param  argument: Optional FreeRTOS task parameter (unused).
@@ -42,9 +44,12 @@ bool Maintenance_DepTask_Init(void)
 void Maintenance_DepartmentTask(void *argument)
 {
     /* TODO:
-     * 1. Validate handles: in_sem_handle, crit/warn/notice_queue_handles, out_queue_handle.
-     * 2. In while(1): take semaphore, pop Critical -> Warning -> Notice (timeout 0),
-     *    and enqueue into out_queue_handle.
+     * 1. Validate handles: in_events_sem_handle, in_workers_sem_handle,
+     *    crit/warn/notice_queue_handles, out_queue_handle.
+     * 2. In while(1):
+     *    a. xSemaphoreTake(in_events_sem_handle, portMAX_DELAY)
+     *    b. xSemaphoreTake(in_workers_sem_handle, portMAX_DELAY)
+     *    c. Pop Critical -> Warning -> Notice (timeout 0) and enqueue into out_queue_handle.
      */
     (void)argument;
     for (;;)

@@ -36,8 +36,10 @@ bool Ambulance_DepTask_Init(void);
 
 /**
  * @brief  Main loop of Ambulance_DepartmentTask.
- *         Blocks on the In counting semaphore, pops the highest-severity event
- *         available (Critical -> Warning -> Notice), and sends it to the Out work queue.
+ *         Waits on the In events semaphore and the free-workers semaphore so
+ *         events accumulate in the 3 severity queues while all workers are busy,
+ *         then pops the highest-severity event (Critical -> Warning -> Notice)
+ *         and sends it to the Out work queue.
  * @param  argument: Optional FreeRTOS task parameter (unused).
  */
 void Ambulance_DepartmentTask(void *argument);

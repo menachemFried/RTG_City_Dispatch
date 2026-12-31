@@ -25,7 +25,7 @@
 /* Exported functions --------------------------------------------------------*/
 /**
  * @brief  Initializes all Maintenance module resources in strict dependency order:
- *         1. Maintenance_InSemaphore_Init()
+ *         1. Maintenance_InSemaphores_Init()
  *         2. Maintenance_InQueues_Init()
  *         3. Maintenance_OutQueue_Init()
  *         4. Maintenance_DepTask_Init()
@@ -41,16 +41,16 @@ bool Maintenance_Init(void)
 /**
  * @brief  Routes an incoming event from Dispatcher into the Maintenance severity
  *         queue matching evt->severity (Critical, Warning, or Notice), and
- *         gives the Maintenance counting semaphore so Maintenance_DepartmentTask wakes up.
+ *         gives the Maintenance In events counting semaphore so Maintenance_DepartmentTask wakes up.
  * @param  evt: Pointer to the event packet to enqueue (must not be NULL).
  * @retval true if enqueued successfully, false if invalid or target queue is full.
  */
 bool Maintenance_SendEvent(const CityEvent_Packet_t *evt)
 {
     /* TODO:
-     * 1. Validate evt != NULL, fetch severity queue and counting semaphore handles.
+     * 1. Validate evt != NULL, fetch severity queue and In events semaphore handles.
      * 2. Call xQueueSend(sev_queue_handle, evt, wait_ticks).
-     * 3. Call xSemaphoreGive(in_sem_handle) ONLY if xQueueSend returned pdPASS.
+     * 3. Call xSemaphoreGive(in_events_sem_handle) ONLY if xQueueSend returned pdPASS.
      */
     (void)evt;
     return false;

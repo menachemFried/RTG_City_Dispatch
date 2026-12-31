@@ -36,7 +36,8 @@ bool Maintenance_WorkersTasks_Init(void);
 /**
  * @brief  Entry point for each Maintenance worker task instance (1..3).
  *         Sleeps blocked on the Out work queue when idle; when an event arrives,
- *         logs its details via RTG_PRINTF and performs a 300 ms busy wait.
+ *         logs its details via RTG_PRINTF, performs a 300 ms busy wait, and
+ *         signals the Maintenance In free-workers semaphore when done.
  * @param  argument: 1-based worker ID cast from uintptr_t.
  */
 void Maintenance_TechnicianTask(void *argument);

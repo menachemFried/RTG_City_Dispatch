@@ -18,13 +18,14 @@ extern "C" {
 #include "udp_server_def.h"
 
 /* Exported defines ----------------------------------------------------------*/
-/* In: 3 severity queues (Critical, Warning, Notice) + counting semaphore */
+/* In: 3 severity queues (Critical, Warning, Notice) + 2 counting semaphores */
 #define FIRE_SEV_QUEUE_LEN            (8U)
-#define FIRE_SEM_MAX_COUNT            (FIRE_SEV_QUEUE_LEN * CITY_EVENT_SEV_COUNT)
+#define FIRE_EVENTS_SEM_MAX_COUNT     (FIRE_SEV_QUEUE_LEN * CITY_EVENT_SEV_COUNT)
 
 /* Out: 1 shared work queue feeding Firefighter worker pool */
 #define FIRE_WORK_QUEUE_LEN           (8U)
 #define FIRE_WORKER_COUNT             (3U)
+#define FIRE_WORKERS_SEM_MAX_COUNT    (FIRE_WORKER_COUNT)
 #define FIRE_WORK_BUSY_WAIT_MS        (300U)
 
 /* FreeRTOS task configuration (names <= 15 chars for configMAX_TASK_NAME_LEN == 16) */
