@@ -77,32 +77,6 @@ void UartRx_ProcessCmdTask(void *argument)
 {
     (void)argument;
 
-    /* TODO:
-     * Remember to #include <string.h>.
-     *
-     * 1. Fetch cmd_queue = UartRx_Queue_GetHandle().
-     *    If (cmd_queue == NULL) { vTaskDelete(NULL); return; }
-     * 2. char cmd_str[UART_RX_MAX_CMD_LEN];
-     *    char *out_buf = FreeRTOS_CLIGetOutputBuffer();
-     * 3. Infinite loop:
-     *    if (xQueueReceive(cmd_queue, cmd_str, portMAX_DELAY) == pdPASS)
-     *    {
-     *        BaseType_t more_data;
-     *        do
-     *        {
-     *            out_buf[0] = '\0';
-     *            more_data = FreeRTOS_CLIProcessCommand(cmd_str, out_buf, configCOMMAND_INT_MAX_OUTPUT_SIZE);
-     *            size_t out_len = strlen(out_buf);
-     *            if (out_len > 0U)
-     *            {
-     *                (void)UartTx_Send(out_buf, (uint16_t)out_len);
-     *            }
-     *        } while (more_data != pdFALSE);
-     *
-     *        (void)UartTx_Send(UART_RX_PROMPT, (uint16_t)strlen(UART_RX_PROMPT));
-     *    }
-     */
-
 	static UartRx_QueueMsg_t queue_cmd_msg = {0};
 
     BaseType_t xReturn = pdTRUE;
