@@ -69,7 +69,7 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Dispatcher_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/In/Dispatcher_Queue/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Heartbeat_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Heartbeat_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartRx/Core/CLI_Commands/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartRx/Core/Inc"/>
@@ -82,7 +82,7 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartTx/In/UartTx_In_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartTx/Out/UartTx_Semaphore/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
@@ -161,7 +161,7 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Dispatcher_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/In/Dispatcher_Queue/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Heartbeat_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Heartbeat_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartRx/Core/CLI_Commands/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartRx/Core/Inc"/>
@@ -174,7 +174,7 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartTx/In/UartTx_In_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartTx/Out/UartTx_Semaphore/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
@@ -313,7 +313,7 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Dispatcher_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/In/Dispatcher_Queue/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Heartbeat_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Heartbeat_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartRx/Core/CLI_Commands/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartRx/Core/Inc"/>
@@ -326,7 +326,7 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartTx/In/UartTx_In_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartTx/Out/UartTx_Semaphore/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
@@ -404,7 +404,7 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Dispatcher_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/Core/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Dispatcher/In/Dispatcher_Queue/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Heartbeat_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Heartbeat_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Heartbeat/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartRx/Core/CLI_Commands/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartRx/Core/Inc"/>
@@ -417,7 +417,7 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartTx/In/UartTx_In_Queue/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Uart/UartTx/Out/UartTx_Semaphore/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Tasks/Inc"/>
+									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>

@@ -1,12 +1,12 @@
 /**
  ******************************************************************************
- * @file           : heartbeat_tasks.c
- * @brief          : Template FreeRTOS task toggling an onboard LED as a liveness heartbeat.
+ * @file           : udp_server_task.c
+ * @brief          : Template FreeRTOS task initializing LwIP and receiving UDP port 7 packets.
  ******************************************************************************
  */
 
 /* Includes ------------------------------------------------------------------*/
-#include "heartbeat_tasks.h"
+#include "udp_server_task.h"
 
 /* Private defines -----------------------------------------------------------*/
 
@@ -24,24 +24,30 @@
 
 /* Exported functions --------------------------------------------------------*/
 /**
- * @brief  Creates the FreeRTOS Heartbeat_Task instance.
+ * @brief  Creates the FreeRTOS UdpServer_Task instance.
  * @retval true if xTaskCreate returned pdPASS, false on error or re-init.
  */
-bool Heartbeat_Task_Init(void)
+bool UdpServer_Task_Init(void)
 {
-    /* TODO: Guard double init and call xTaskCreate(Heartbeat_Task, ...). */
+    /* TODO: Guard double init and call xTaskCreate(UdpServer_Task, ...). */
     return false;
 }
 
 /**
- * @brief  Periodically toggles the selected onboard Nucleo LED and sleeps in
- *         blocking mode for HEARTBEAT_PERIOD_MS so CPU time is yielded cleanly.
+ * @brief  Initializes LwIP (MX_LWIP_Init), opens a Netconn UDP socket bound to
+ *         UDP_SERVER_PORT (7), validates every incoming 100-byte datagram via
+ *         UdpServer_ValidatePacket(), updates UdpServer stats, and forwards
+ *         valid events to Dispatcher_SubmitEvent().
  * @param  argument: Optional FreeRTOS task parameter (unused).
  */
-void Heartbeat_Task(void *argument)
+void UdpServer_Task(void *argument)
 {
-    /* TODO: Choose onboard LED pin, toggle with HAL_GPIO_TogglePin(), and sleep
-     *       via vTaskDelay(pdMS_TO_TICKS(HEARTBEAT_PERIOD_MS)). */
+    /* TODO:
+     * 1. Call MX_LWIP_Init() once inside task context.
+     * 2. Bind NETCONN_UDP socket on IP_ADDR_ANY, UDP_SERVER_PORT (7).
+     * 3. Loop on netconn_recv(): validate packet, update stats, submit to
+     *    Dispatcher_SubmitEvent(), and always netbuf_delete(buf).
+     */
     (void)argument;
     for (;;)
     {

@@ -1,13 +1,13 @@
 /**
  ******************************************************************************
- * @file           : heartbeat_tasks.h
- * @brief          : Header for heartbeat_tasks.c file.
+ * @file           : udp_server_task.h
+ * @brief          : Header for udp_server_task.c file.
  ******************************************************************************
  */
 
 /* Define to prevent recursive inclusion -------------------------------------*/
-#ifndef HEARTBEAT_TASKS_H_
-#define HEARTBEAT_TASKS_H_
+#ifndef UDP_SERVER_TASK_H_
+#define UDP_SERVER_TASK_H_
 
 #ifdef __cplusplus
 extern "C" {
@@ -29,19 +29,19 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 
 /**
- * @brief  Spawns the FreeRTOS Heartbeat LED task.
+ * @brief  Spawns the FreeRTOS UDP Server task.
  * @retval true if task creation succeeded, false otherwise.
  */
-bool Heartbeat_Task_Init(void);
+bool UdpServer_Task_Init(void);
 
 /**
- * @brief  Periodically toggles the onboard heartbeat LED in blocking mode.
+ * @brief  Entry point of the UDP Server task (LwIP Netconn on port 7).
  * @param  argument: Optional FreeRTOS task parameter (unused).
  */
-void Heartbeat_Task(void *argument);
+void UdpServer_Task(void *argument);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* HEARTBEAT_TASKS_H_ */
+#endif /* UDP_SERVER_TASK_H_ */
