@@ -32,7 +32,8 @@
 bool Police_InQueues_Init(void)
 {
     /* TODO: Guard double init, loop CITY_EVENT_SEV_COUNT times calling
-     *       xQueueCreate(POLICE_SEV_QUEUE_LEN, sizeof(CityEvent_Packet_t)) + configASSERT. */
+     *       xQueueCreate(queue_lens[i], sizeof(CityEvent_Packet_t)) + configASSERT
+     *       with { POLICE_CRIT_QUEUE_LEN, POLICE_WARN_QUEUE_LEN, POLICE_NOTICE_QUEUE_LEN }. */
     return false;
 }
 

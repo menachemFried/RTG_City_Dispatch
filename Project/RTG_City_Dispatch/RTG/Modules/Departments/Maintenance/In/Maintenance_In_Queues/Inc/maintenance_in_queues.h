@@ -32,7 +32,8 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 /**
  * @brief  Creates the 3 Maintenance In FIFO queues (Critical, Warning, Notice),
- *         each holding MAINTENANCE_SEV_QUEUE_LEN CityEvent_Packet_t items by copy.
+ *         with lengths MAINTENANCE_CRIT_QUEUE_LEN, MAINTENANCE_WARN_QUEUE_LEN, and
+ *         MAINTENANCE_NOTICE_QUEUE_LEN (CityEvent_Packet_t items by copy).
  * @retval true if all 3 queues were allocated, false on error or re-init.
  */
 bool Maintenance_InQueues_Init(void);

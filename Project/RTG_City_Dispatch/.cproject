@@ -84,7 +84,6 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
 									<listOptionValue builtIn="false" value="../Core/Inc"/>
 									<listOptionValue builtIn="false" value="../Drivers/BSP/Components/lan8742"/>
@@ -176,7 +175,6 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
 									<listOptionValue builtIn="false" value="../Core/Inc"/>
 									<listOptionValue builtIn="false" value="../Drivers/BSP/Components/lan8742"/>
@@ -328,7 +326,6 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
 									<listOptionValue builtIn="false" value="../Core/Inc"/>
 									<listOptionValue builtIn="false" value="../Drivers/BSP/Components/lan8742"/>
@@ -419,7 +416,6 @@
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Modules/Udp/UdpServer/UdpServer_Task/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Root/Inc"/>
-									<listOptionValue builtIn="false" value="../RTG/Tasks/Inc"/>
 									<listOptionValue builtIn="false" value="../RTG/Tests/Inc"/>
 									<listOptionValue builtIn="false" value="../Core/Inc"/>
 									<listOptionValue builtIn="false" value="../Drivers/BSP/Components/lan8742"/>

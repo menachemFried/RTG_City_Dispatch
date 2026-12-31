@@ -19,11 +19,13 @@ extern "C" {
 
 /* Exported defines ----------------------------------------------------------*/
 /* In: 3 severity queues (Critical, Warning, Notice) + 2 counting semaphores */
-#define AMBULANCE_SEV_QUEUE_LEN            (8U)
-#define AMBULANCE_EVENTS_SEM_MAX_COUNT     (AMBULANCE_SEV_QUEUE_LEN * CITY_EVENT_SEV_COUNT)
+#define AMBULANCE_CRIT_QUEUE_LEN           (112U)
+#define AMBULANCE_WARN_QUEUE_LEN           (128U)
+#define AMBULANCE_NOTICE_QUEUE_LEN         (144U)
+#define AMBULANCE_EVENTS_SEM_MAX_COUNT     (AMBULANCE_CRIT_QUEUE_LEN + AMBULANCE_WARN_QUEUE_LEN + AMBULANCE_NOTICE_QUEUE_LEN)
 
 /* Out: 1 shared work queue feeding Ambulance worker pool */
-#define AMBULANCE_WORK_QUEUE_LEN           (8U)
+#define AMBULANCE_WORK_QUEUE_LEN           (4U)
 #define AMBULANCE_WORKER_COUNT             (3U)
 #define AMBULANCE_WORKERS_SEM_MAX_COUNT    (AMBULANCE_WORKER_COUNT)
 #define AMBULANCE_WORK_BUSY_WAIT_MS        (300U)

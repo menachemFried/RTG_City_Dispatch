@@ -19,11 +19,13 @@ extern "C" {
 
 /* Exported defines ----------------------------------------------------------*/
 /* In: 3 severity queues (Critical, Warning, Notice) + 2 counting semaphores */
-#define POLICE_SEV_QUEUE_LEN            (8U)
-#define POLICE_EVENTS_SEM_MAX_COUNT     (POLICE_SEV_QUEUE_LEN * CITY_EVENT_SEV_COUNT)
+#define POLICE_CRIT_QUEUE_LEN           (112U)
+#define POLICE_WARN_QUEUE_LEN           (128U)
+#define POLICE_NOTICE_QUEUE_LEN         (144U)
+#define POLICE_EVENTS_SEM_MAX_COUNT     (POLICE_CRIT_QUEUE_LEN + POLICE_WARN_QUEUE_LEN + POLICE_NOTICE_QUEUE_LEN)
 
 /* Out: 1 shared work queue feeding PoliceOfficer worker pool */
-#define POLICE_WORK_QUEUE_LEN           (8U)
+#define POLICE_WORK_QUEUE_LEN           (4U)
 #define POLICE_WORKER_COUNT             (3U)
 #define POLICE_WORKERS_SEM_MAX_COUNT    (POLICE_WORKER_COUNT)
 #define POLICE_WORK_BUSY_WAIT_MS        (300U)

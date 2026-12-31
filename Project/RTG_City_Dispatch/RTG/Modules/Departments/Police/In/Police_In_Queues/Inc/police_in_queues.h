@@ -32,7 +32,8 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 /**
  * @brief  Creates the 3 Police In FIFO queues (Critical, Warning, Notice),
- *         each holding POLICE_SEV_QUEUE_LEN CityEvent_Packet_t items by copy.
+ *         with lengths POLICE_CRIT_QUEUE_LEN, POLICE_WARN_QUEUE_LEN, and
+ *         POLICE_NOTICE_QUEUE_LEN (CityEvent_Packet_t items by copy).
  * @retval true if all 3 queues were allocated, false on error or re-init.
  */
 bool Police_InQueues_Init(void);

@@ -19,11 +19,13 @@ extern "C" {
 
 /* Exported defines ----------------------------------------------------------*/
 /* In: 3 severity queues (Critical, Warning, Notice) + 2 counting semaphores */
-#define FIRE_SEV_QUEUE_LEN            (8U)
-#define FIRE_EVENTS_SEM_MAX_COUNT     (FIRE_SEV_QUEUE_LEN * CITY_EVENT_SEV_COUNT)
+#define FIRE_CRIT_QUEUE_LEN           (112U)
+#define FIRE_WARN_QUEUE_LEN           (128U)
+#define FIRE_NOTICE_QUEUE_LEN         (144U)
+#define FIRE_EVENTS_SEM_MAX_COUNT     (FIRE_CRIT_QUEUE_LEN + FIRE_WARN_QUEUE_LEN + FIRE_NOTICE_QUEUE_LEN)
 
 /* Out: 1 shared work queue feeding Firefighter worker pool */
-#define FIRE_WORK_QUEUE_LEN           (8U)
+#define FIRE_WORK_QUEUE_LEN           (4U)
 #define FIRE_WORKER_COUNT             (3U)
 #define FIRE_WORKERS_SEM_MAX_COUNT    (FIRE_WORKER_COUNT)
 #define FIRE_WORK_BUSY_WAIT_MS        (300U)

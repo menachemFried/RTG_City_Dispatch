@@ -19,7 +19,7 @@ extern "C" {
 
 /* Exported defines ----------------------------------------------------------*/
 /* In: single FIFO queue receiving validated events from UdpServer */
-#define DISPATCHER_RX_QUEUE_LEN       (16U)
+#define DISPATCHER_RX_QUEUE_LEN       (32U)
 
 /* Core Dispatcher task configuration */
 #define DISPATCHER_TASK_NAME          "DispatcherTask"

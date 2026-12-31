@@ -32,7 +32,8 @@ extern "C" {
 /* Exported functions prototypes ---------------------------------------------*/
 /**
  * @brief  Creates the 3 Fire In FIFO queues (Critical, Warning, Notice),
- *         each holding FIRE_SEV_QUEUE_LEN CityEvent_Packet_t items by copy.
+ *         with lengths FIRE_CRIT_QUEUE_LEN, FIRE_WARN_QUEUE_LEN, and
+ *         FIRE_NOTICE_QUEUE_LEN (CityEvent_Packet_t items by copy).
  * @retval true if all 3 queues were allocated, false on error or re-init.
  */
 bool Fire_InQueues_Init(void);

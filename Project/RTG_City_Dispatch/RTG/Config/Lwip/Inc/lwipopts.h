@@ -97,7 +97,7 @@
  * To perform this override, define the makefile variable LWIP_NUM_PACKET_BUFFERS_IN_POOL
  */
 #ifndef PBUF_POOL_SIZE
-#define PBUF_POOL_SIZE (20)
+#define PBUF_POOL_SIZE (10)
 #endif
 
 /*
@@ -420,7 +420,7 @@
  * zero (0). That generally makes RTOSes such as FreeRTOS very
  * unhappy. Specify reasonable defaults instead.
  */
-#define TCPIP_MBOX_SIZE (6)
+#define TCPIP_MBOX_SIZE (16)
 
 #define DEFAULT_RAW_RECVMBOX_SIZE (6)
 

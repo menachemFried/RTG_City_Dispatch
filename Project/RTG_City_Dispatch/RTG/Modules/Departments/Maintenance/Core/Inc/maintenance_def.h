@@ -19,11 +19,13 @@ extern "C" {
 
 /* Exported defines ----------------------------------------------------------*/
 /* In: 3 severity queues (Critical, Warning, Notice) + 2 counting semaphores */
-#define MAINTENANCE_SEV_QUEUE_LEN            (8U)
-#define MAINTENANCE_EVENTS_SEM_MAX_COUNT     (MAINTENANCE_SEV_QUEUE_LEN * CITY_EVENT_SEV_COUNT)
+#define MAINTENANCE_CRIT_QUEUE_LEN           (112U)
+#define MAINTENANCE_WARN_QUEUE_LEN           (128U)
+#define MAINTENANCE_NOTICE_QUEUE_LEN         (144U)
+#define MAINTENANCE_EVENTS_SEM_MAX_COUNT     (MAINTENANCE_CRIT_QUEUE_LEN + MAINTENANCE_WARN_QUEUE_LEN + MAINTENANCE_NOTICE_QUEUE_LEN)
 
 /* Out: 1 shared work queue feeding Technician worker pool */
-#define MAINTENANCE_WORK_QUEUE_LEN           (8U)
+#define MAINTENANCE_WORK_QUEUE_LEN           (4U)
 #define MAINTENANCE_WORKER_COUNT             (3U)
 #define MAINTENANCE_WORKERS_SEM_MAX_COUNT    (MAINTENANCE_WORKER_COUNT)
 #define MAINTENANCE_WORK_BUSY_WAIT_MS        (300U)
